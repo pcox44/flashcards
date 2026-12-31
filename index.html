@@ -137,16 +137,16 @@ li::marker { font-weight:700; }
     <label class="lab" for="units">Units:</label>
     <input type="text" id="units" value="0" inputmode="text" autocomplete="off" placeholder="0-4">
     <div class="chips" id="chips" role="group" aria-label="Pick units"></div>
-    <button id="allBtn">All units</button>
+    <button id="allBtn">All Units</button>
   </div>
   <div class="line">
-    <button class="go" id="quizBtn">New 5-question quiz</button>
-    <button class="study" id="studyBtn">Study every card</button>
-    <button class="board" id="boardBtn">One card at a time</button>
-    <button class="again" id="missBtn" hidden>Review missed cards</button>
+    <button class="go" id="quizBtn">New 5-Question Quiz</button>
+    <button class="study" id="studyBtn">Study Cards</button>
+    <button class="board" id="boardBtn">One Card at a Time</button>
+    <button class="again" id="missBtn" hidden>Review Missed Cards</button>
   </div>
   <div class="line">
-    <button class="print" id="printBtn">Print quizzes</button>
+    <button class="print" id="printBtn">Print Quizzes</button>
     <select id="pages" aria-label="How many pages to print">
       <option value="5">5 pages (20 quizzes)</option>
       <option value="12">12 pages, good for double-sided (48 quizzes)</option>
@@ -157,14 +157,14 @@ li::marker { font-weight:700; }
 </section>
 
 <main id="main">
-  <div class="bar"><h2 id="title"></h2><div class="line"><button id="showBtn">Show all answers</button></div></div>
+  <div class="bar"><h2 id="title"></h2><div class="line"><button id="showBtn">Show All Answers</button></div></div>
   <div id="cards"></div>
 </main>
 
 <div id="boardView" role="dialog" aria-modal="true" aria-label="One card at a time" hidden></div>
 <div id="printArea" aria-hidden="true"></div>
 
-<script src="algebra2.js"></script>
+<script src="algebra2.js?v=2"></script>
 <script>
 // Each card has a question (q) and an answer (a). concept:true marks a true/false card, and why is its short reason. bc:true shows only in BC.
 // Every true/false idea has a true card and a false card with the same pair number. A quiz picks one of the two at random.
@@ -246,7 +246,7 @@ const UNITS = [
       a: "False", concept: true,
       why: "\\(a^x\\) is always positive. \\(2^{-1}=\\frac12\\).", pair: 5 }
   ] },
-  { n: 1, label: "Limits & Continuity", color: "#c2410c", bcOnly: false, cards: [
+  { n: 1, label: "Limits and Continuity", color: "#c2410c", bcOnly: false, cards: [
     { q: "A limit exists when the left and right limits are ___.",
       a: "Equal" },
     { q: "To be continuous at \\(c\\), the limit at \\(c\\) must equal ___.",
@@ -295,7 +295,7 @@ const UNITS = [
     { q: "The IVT tells you that \\(c\\) exists, but not where it is.",
       a: "True", concept: true, pair: 5 }
   ] },
-  { n: 2, label: "Derivative Definition & Rules", color: "#6d28d9", bcOnly: false, cards: [
+  { n: 2, label: "Differentiation", color: "#6d28d9", bcOnly: false, cards: [
     { q: "Limit definition of \\(f'(x)\\)",
       a: "\\(\\dlim_{h\\to0}\\frac{f(x+h)-f(x)}{h}\\)" },
     { q: "Alternate definition of \\(f'(c)\\)",
@@ -353,7 +353,7 @@ const UNITS = [
       a: "False", concept: true,
       why: "The slope is \\(e^x\\), the same as the height.", pair: 4 }
   ] },
-  { n: 3, label: "Chain, Implicit & Inverses", color: "#15803d", bcOnly: false, cards: [
+  { n: 3, label: "Derivatives of Composite Functions", color: "#15803d", bcOnly: false, cards: [
     { q: "\\(\\frac{d}{dx}[f(g(x))]\\)",
       a: "\\(f'(g(x))\\cdot g'(x)\\)" },
     { q: "\\(\\frac{d}{dx}[y^2]\\)",
@@ -392,7 +392,7 @@ const UNITS = [
       a: "False", concept: true,
       why: "The slopes are reciprocals.", pair: 3 }
   ] },
-  { n: 4, label: "Derivative Applications", color: "#0369a1", bcOnly: false, cards: [
+  { n: 4, label: "Applications of Derivatives", color: "#0369a1", bcOnly: false, cards: [
     { q: "The derivative of position is ___. The derivative of velocity is ___.",
       a: "Velocity, acceleration" },
     { q: "A particle is at rest when ___.",
@@ -471,7 +471,7 @@ const UNITS = [
     { q: "If \\(f\\) is concave up, then \\(f'\\) is increasing.",
       a: "True", concept: true, pair: 3 }
   ] },
-  { n: 6, label: "Integrals", color: "#0e7490", bcOnly: false, cards: [
+  { n: 6, label: "Integration", color: "#0e7490", bcOnly: false, cards: [
     { q: "\\(f\\) is increasing: a left sum is an ___ and a right sum is an ___. (Decreasing is the reverse.)",
       a: "Underestimate, overestimate" },
     { q: "Trapezoidal sum: concave up gives an ___. Concave down gives an ___.",
@@ -626,7 +626,7 @@ const UNITS = [
       a: "False", concept: true,
       why: "There is no hole, so use discs.", pair: 2 }
   ] },
-  { n: 9, label: "Parametric & Polar", color: "#7e22ce", bcOnly: true, cards: [
+  { n: 9, label: "Parametric and Polar", color: "#7e22ce", bcOnly: true, cards: [
     { q: "Parametric \\(\\frac{dy}{dx}\\)",
       a: "\\(\\frac{dy/dt}{dx/dt}\\)" },
     { q: "Parametric \\(\\frac{d^2y}{dx^2}\\)",
@@ -822,7 +822,7 @@ const answerHTML = (c, i) => open.has(i)
 
 function show(cards, title) {
   shown = cards; open.clear(); known.clear(); at = 0;
-  $('title').textContent = title; $('showBtn').textContent = 'Show all answers'; $('showBtn').hidden = !cards.length;
+  $('title').textContent = title; $('showBtn').textContent = 'Show All Answers'; $('showBtn').hidden = !cards.length;
   $('cards').innerHTML = cards.map((c, i) => `<div class="row"><button class="card q" style="--c:${c.unit.color}" data-q="${i}" aria-expanded="false"><span class="tag">${i + 1}. ${tag(c)}</span><span>${qText(c)}</span></button><div class="card a closed" data-a="${i}" aria-live="polite">${answerHTML(c, i)}</div></div>`).join('');
   math([$('cards')]);
 }
@@ -932,11 +932,11 @@ $('studyBtn').onclick = () => readUnits() && start(pool().map(mixed).flat(), 'St
 $('boardBtn').onclick = () => readUnits() && start(shuffle(pool().map(onePerPair).flat()), 'Study: ' + unitNames()) && openBoard();
 $('missBtn').onclick = () => start(missedCards(), 'Cards you missed');
 $('printBtn').onclick = printQuizzes;
-$('showBtn').onclick = () => { const on = open.size < shown.length; math(shown.map((_, i) => flip(i, on))); $('showBtn').textContent = on ? 'Hide all answers' : 'Show all answers'; };
+$('showBtn').onclick = () => { const on = open.size < shown.length; math(shown.map((_, i) => flip(i, on))); $('showBtn').textContent = on ? 'Hide All Answers' : 'Show All Answers'; };
 $('cards').onclick = e => {
   const m = e.target.closest('[data-mark]'), q = e.target.closest('[data-q]');
   if (m) { const i = +m.dataset.i; mark(i, m.dataset.mark === 'yes'); markButtons(m.parentElement, i); }
-  else if (q) { math([flip(+q.dataset.q)]); $('showBtn').textContent = open.size < shown.length ? 'Show all answers' : 'Hide all answers'; }
+  else if (q) { math([flip(+q.dataset.q)]); $('showBtn').textContent = open.size < shown.length ? 'Show All Answers' : 'Hide All Answers'; }
 };
 $('boardView').addEventListener('click', e => { const m = e.target.closest('[data-mark]'); if (m) { mark(at, m.dataset.mark === 'yes'); at < shown.length - 1 ? step(1) : markButtons(m.parentElement, at); } });
 

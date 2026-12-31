@@ -34,7 +34,7 @@ const ALGEBRA2 = [
     { q: "A quadratic with a negative discriminant has no solutions of any kind.", a: "False", concept: true, why: "It has two complex solutions.", pair: 2 },
     { q: "A quadratic with a negative discriminant has two complex solutions.", a: "True", concept: true, pair: 2 },
   ] },
-  { n: 3, label: "Polynomials", color: "#a16207", cards: [
+  { n: 3, label: "Polynomials and Their Features", color: "#a16207", cards: [
     { q: "Remainder Theorem: the remainder of \\(p(x)\\div(x-c)\\) is ___.", a: "\\(p(c)\\)" },
     { q: "\\(x-c\\) is a factor of \\(p(x)\\) when ___.", a: "\\(p(c)=0\\)" },
     { q: "Even multiplicity: the graph ___. Odd multiplicity: it ___.", a: "Bounces, crosses" },
@@ -50,7 +50,7 @@ const ALGEBRA2 = [
     { q: "If \\(p(3)=0\\), then \\(x+3\\) is a factor.", a: "False", concept: true, why: "\\(x-3\\) is the factor.", pair: 2 },
     { q: "If \\(p(3)=0\\), then \\(x-3\\) is a factor.", a: "True", concept: true, pair: 2 },
   ] },
-  { n: 4, label: "Radicals and Rationals", color: "#15803d", cards: [
+  { n: 4, label: "Radical and Rational Functions", color: "#15803d", cards: [
     { q: "\\(a^{m/n}=\\) ___", a: "\\(\\sqrt[n]{a^m}\\)" },
     { q: "\\(a^{-n}=\\) ___", a: "\\(\\frac{1}{a^n}\\)" },
     { q: "\\(8^{2/3}=\\) ___ and \\(9^{3/2}=\\) ___", a: "4, 27" },
@@ -65,7 +65,7 @@ const ALGEBRA2 = [
     { q: "In \\(\\frac{x+5}{x}\\), you can cancel the \\(x\\)'s.", a: "False", concept: true, why: "You can only cancel factors, not terms.", pair: 2 },
     { q: "In \\(\\frac{5x}{x}\\), you can cancel the \\(x\\)'s when \\(x\\neq0\\).", a: "True", concept: true, pair: 2 },
   ] },
-  { n: 5, label: "Exponentials and Logs", color: "#1769b5", cards: [
+  { n: 5, label: "Exponential and Logarithmic Functions", color: "#1769b5", cards: [
     { q: "\\(\\log_b(a)=e\\) means ___.", a: "\\(b^e=a\\)" },
     { q: "\\(\\log(m)+\\log(n)=\\) ___", a: "\\(\\log(mn)\\)" },
     { q: "\\(\\log(m)-\\log(n)=\\) ___", a: "\\(\\log\\left(\\frac mn\\right)\\)" },
@@ -100,7 +100,7 @@ const ALGEBRA2 = [
     { q: "\\(a_n=2a_{n-1}\\) is an explicit rule.", a: "False", concept: true, why: "It uses the term before it, so it's recursive.", pair: 3 },
     { q: "\\(a_n=2a_{n-1}\\) is a recursive rule.", a: "True", concept: true, pair: 3 },
   ] },
-  { n: 7, label: "Trigonometry", color: "#6d28d9", cards: [
+  { n: 7, label: "Trigonometry and Periodic Functions", color: "#6d28d9", cards: [
     { q: "On the unit circle: \\(\\cos\\theta=\\) ___, \\(\\sin\\theta=\\) ___, \\(\\tan\\theta=\\) ___", a: "\\(x\\), \\(y\\), \\(\\frac yx\\)" },
     { q: "Through \\((x,y)\\): \\(r=\\) ___, \\(\\sin\\theta=\\) ___, \\(\\cos\\theta=\\) ___", a: "\\(\\sqrt{x^2+y^2}\\), \\(\\frac yr\\), \\(\\frac xr\\)" },
     { q: "Degrees to radians: multiply by ___. Radians to degrees: multiply by ___.", a: "\\(\\frac{\\pi}{180}\\), \\(\\frac{180}{\\pi}\\)" },
