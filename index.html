@@ -171,6 +171,7 @@ li::marker { font-weight:700; }
 
 <script>
 // Each card has a question (q) and an answer (a). concept:true marks a true/false card, and why is its short reason. bc:true shows only in BC.
+// Every true/false idea has a true card and a false card with the same pair number. A quiz picks one of the two at random.
 const UNITS = [
   { n: 0, label: "Pre-Calculus", color: "#b91c1c", bcOnly: false, cards: [
     { q: "On the unit circle: \\(\\sin\\theta=\\) ___, \\(\\cos\\theta=\\) ___, \\(\\tan\\theta=\\) ___",
@@ -225,18 +226,29 @@ const UNITS = [
       a: "\\(x\\)" },
     { q: "\\((a+b)^2=a^2+b^2\\)",
       a: "False", concept: true,
-      why: "You need the middle term, \\(2ab\\)." },
+      why: "You need the middle term, \\(2ab\\).", pair: 1 },
+    { q: "\\((a+b)^2=a^2+2ab+b^2\\)",
+      a: "True", concept: true, pair: 1 },
     { q: "\\(\\sqrt{x^2}=x\\) for every \\(x\\).",
       a: "False", concept: true,
-      why: "It equals \\(|x|\\)." },
+      why: "It equals \\(|x|\\).", pair: 2 },
+    { q: "\\(\\sqrt{x^2}=|x|\\) for every \\(x\\).",
+      a: "True", concept: true, pair: 2 },
     { q: "\\(\\ln(x+y)=\\ln x+\\ln y\\)",
       a: "False", concept: true,
-      why: "\\(\\ln x+\\ln y=\\ln(xy)\\)" },
+      why: "\\(\\ln x+\\ln y=\\ln(xy)\\)", pair: 3 },
+    { q: "\\(\\ln x+\\ln y=\\ln(xy)\\) for positive \\(x\\) and \\(y\\).",
+      a: "True", concept: true, pair: 3 },
     { q: "\\(\\frac05\\) is undefined.",
       a: "False", concept: true,
-      why: "\\(\\frac05=0\\). Only \\(\\frac50\\) is undefined." },
+      why: "\\(\\frac05=0\\). Only \\(\\frac50\\) is undefined.", pair: 4 },
+    { q: "\\(\\frac50\\) is undefined.",
+      a: "True", concept: true, pair: 4 },
     { q: "\\(a^x\\) is always positive when \\(a>0\\).",
-      a: "True", concept: true }
+      a: "True", concept: true, pair: 5 },
+    { q: "If \\(a>0\\), then \\(a^x\\) is negative when \\(x\\) is negative.",
+      a: "False", concept: true,
+      why: "\\(a^x\\) is always positive. \\(2^{-1}=\\frac12\\).", pair: 5 }
   ] },
   { n: 1, label: "Limits & Continuity", color: "#c2410c", bcOnly: false, cards: [
     { q: "A limit exists when the left and right limits are ___.",
@@ -271,18 +283,29 @@ const UNITS = [
       a: "Do more work" },
     { q: "If \\(f(3)=5\\), then \\(\\dlim_{x\\to3}f(x)=5\\).",
       a: "False", concept: true,
-      why: "A limit is about what happens near 3, not at 3." },
+      why: "A limit is about what happens near 3, not at 3.", pair: 1 },
+    { q: "If \\(\\dlim_{x\\to3}f(x)=5\\), then \\(f(3)\\) could be 7.",
+      a: "True", concept: true, pair: 1 },
     { q: "If a limit exists at \\(c\\), then \\(f\\) is continuous at \\(c\\).",
       a: "False", concept: true,
-      why: "There could be a hole." },
+      why: "There could be a hole.", pair: 2 },
+    { q: "If \\(f\\) is continuous at \\(c\\), then the limit exists at \\(c\\).",
+      a: "True", concept: true, pair: 2 },
     { q: "If you plug in and get \\(\\frac00\\), the limit does not exist.",
       a: "False", concept: true,
-      why: "You need to do more work." },
+      why: "You need to do more work.", pair: 3 },
+    { q: "If you plug in and get \\(\\frac00\\), the limit could still exist.",
+      a: "True", concept: true, pair: 3 },
     { q: "A graph can cross its horizontal asymptote.",
-      a: "True", concept: true },
+      a: "True", concept: true, pair: 4 },
+    { q: "A graph can never cross its horizontal asymptote.",
+      a: "False", concept: true,
+      why: "The asymptote only describes the ends of the graph.", pair: 4 },
     { q: "The IVT tells you exactly where \\(c\\) is.",
       a: "False", concept: true,
-      why: "It only says that \\(c\\) exists." }
+      why: "It only says that \\(c\\) exists.", pair: 5 },
+    { q: "The IVT tells you that \\(c\\) exists, but not where it is.",
+      a: "True", concept: true, pair: 5 }
   ] },
   { n: 2, label: "Derivative Definition & Rules", color: "#6d28d9", bcOnly: false, cards: [
     { q: "Limit definition of \\(f'(x)\\)",
@@ -327,18 +350,29 @@ const UNITS = [
       a: "\\(y-f(a)=f'(a)(x-a)\\)" },
     { q: "If \\(f\\) is continuous at \\(c\\), then \\(f\\) is differentiable at \\(c\\).",
       a: "False", concept: true,
-      why: "\\(|x|\\) has a corner at 0." },
+      why: "\\(|x|\\) has a corner at 0.", pair: 1 },
+    { q: "If \\(f\\) is differentiable at \\(c\\), then \\(f\\) is continuous at \\(c\\).",
+      a: "True", concept: true, pair: 1 },
     { q: "\\(f'(3)\\) is the height of the graph at \\(x=3\\).",
       a: "False", concept: true,
-      why: "It is the slope." },
+      why: "It is the slope.", pair: 2 },
+    { q: "\\(f'(3)\\) is the slope of the graph at \\(x=3\\).",
+      a: "True", concept: true, pair: 2 },
     { q: "\\(\\frac{d}{dx}[f\\cdot g]=f'\\cdot g'\\)",
       a: "False", concept: true,
-      why: "Use the Product Rule." },
+      why: "Use the Product Rule.", pair: 3 },
+    { q: "\\(\\frac{d}{dx}[f\\cdot g]=f'\\cdot g+f\\cdot g'\\)",
+      a: "True", concept: true, pair: 3 },
     { q: "You can use the Power Rule on \\(2^x\\).",
       a: "False", concept: true,
-      why: "The variable is in the exponent." },
+      why: "The variable is in the exponent.", pair: 4 },
+    { q: "You can use the Power Rule on \\(x^\\pi\\).",
+      a: "True", concept: true, pair: 4 },
     { q: "The slope of \\(e^x\\) at any point equals its height.",
-      a: "True", concept: true }
+      a: "True", concept: true, pair: 5 },
+    { q: "The slope of \\(e^x\\) at any point equals \\(x\\).",
+      a: "False", concept: true,
+      why: "The slope is \\(e^x\\), the same as the height.", pair: 5 }
   ] },
   { n: 3, label: "Chain, Implicit & Inverses", color: "#15803d", bcOnly: false, cards: [
     { q: "\\(\\frac{d}{dx}[f(g(x))]\\)",
@@ -367,12 +401,19 @@ const UNITS = [
       a: "\\(\\frac{u'}{u}\\)" },
     { q: "\\(\\frac{d}{dx}[f(3x)]=f'(3x)\\)",
       a: "False", concept: true,
-      why: "Multiply by 3." },
+      why: "Multiply by 3.", pair: 1 },
+    { q: "\\(\\frac{d}{dx}[f(3x)]=3f'(3x)\\)",
+      a: "True", concept: true, pair: 1 },
     { q: "\\(\\frac{d^2y}{dx^2}=\\left(\\frac{dy}{dx}\\right)^2\\)",
       a: "False", concept: true,
-      why: "It is the derivative of the derivative." },
+      why: "It is the derivative of the derivative.", pair: 2 },
+    { q: "\\(\\frac{d^2y}{dx^2}\\) is the derivative of \\(\\frac{dy}{dx}\\).",
+      a: "True", concept: true, pair: 2 },
     { q: "Inverse functions have reciprocal slopes at matching points.",
-      a: "True", concept: true }
+      a: "True", concept: true, pair: 3 },
+    { q: "Inverse functions have the same slope at matching points.",
+      a: "False", concept: true,
+      why: "The slopes are reciprocals.", pair: 3 }
   ] },
   { n: 4, label: "Derivative Applications", color: "#0369a1", bcOnly: false, cards: [
     { q: "The derivative of position is ___.",
@@ -403,15 +444,24 @@ const UNITS = [
       a: "Gallons per hour" },
     { q: "If velocity is negative, the particle is slowing down.",
       a: "False", concept: true,
-      why: "It is moving left." },
+      why: "It is moving left.", pair: 1 },
+    { q: "If velocity is negative, the particle is moving left.",
+      a: "True", concept: true, pair: 1 },
     { q: "In related rates, plug in changing values before you differentiate.",
       a: "False", concept: true,
-      why: "Differentiate first." },
+      why: "Differentiate first.", pair: 2 },
+    { q: "In related rates, differentiate before you plug in changing values.",
+      a: "True", concept: true, pair: 2 },
     { q: "L'Hospital's Rule uses the Quotient Rule.",
       a: "False", concept: true,
-      why: "Differentiate the top and bottom separately." },
+      why: "Differentiate the top and bottom separately.", pair: 3 },
+    { q: "For L'Hospital's Rule, differentiate the top and bottom separately.",
+      a: "True", concept: true, pair: 3 },
     { q: "A rate of \\(-5\\) is a faster change than a rate of \\(-3\\).",
-      a: "True", concept: true }
+      a: "True", concept: true, pair: 4 },
+    { q: "A rate of \\(-5\\) is a slower change than a rate of \\(-3\\).",
+      a: "False", concept: true,
+      why: "The negative only tells you the direction.", pair: 4 }
   ] },
   { n: 5, label: "Derivative Analysis", color: "#be185d", bcOnly: false, cards: [
     { q: "At a critical value, \\(f'(x)\\) is ___ or ___.",
@@ -450,15 +500,24 @@ const UNITS = [
       a: "Denominator (bottom)" },
     { q: "If \\(f'(c)=0\\), then \\(f\\) has a max or min at \\(c\\).",
       a: "False", concept: true,
-      why: "\\(x^3\\) has neither at 0." },
+      why: "\\(x^3\\) has neither at 0.", pair: 1 },
+    { q: "If \\(f'(c)=0\\) and \\(f'\\) changes sign at \\(c\\), then \\(f\\) has a max or min at \\(c\\).",
+      a: "True", concept: true, pair: 1 },
     { q: "If \\(f''(c)=0\\), then \\(f\\) has a point of inflection at \\(c\\).",
       a: "False", concept: true,
-      why: "\\(x^4\\) does not have one at 0." },
+      why: "\\(x^4\\) does not have one at 0.", pair: 2 },
+    { q: "If \\(f\\) is differentiable and \\(f''\\) changes sign at \\(c\\), then \\(f\\) has a point of inflection at \\(c\\).",
+      a: "True", concept: true, pair: 2 },
     { q: "If \\(f\\) is concave up, then \\(f\\) is increasing.",
       a: "False", concept: true,
-      why: "\\(x^2\\) is decreasing for \\(x<0\\)." },
+      why: "\\(x^2\\) is decreasing for \\(x<0\\).", pair: 3 },
+    { q: "If \\(f\\) is concave up, then \\(f'\\) is increasing.",
+      a: "True", concept: true, pair: 3 },
     { q: "The absolute maximum on \\([a,b]\\) can be at an endpoint.",
-      a: "True", concept: true }
+      a: "True", concept: true, pair: 4 },
+    { q: "The absolute maximum on \\([a,b]\\) can't be at an endpoint.",
+      a: "False", concept: true,
+      why: "You have to test the endpoints.", pair: 4 }
   ] },
   { n: 6, label: "Integrals", color: "#0e7490", bcOnly: false, cards: [
     { q: "\\(f\\) is increasing. Is a left Riemann sum over or under?",
@@ -519,18 +578,29 @@ const UNITS = [
       a: "\\(p>1\\)", bc: true },
     { q: "\\(\\int fg\\,dx=\\int f\\,dx\\cdot\\int g\\,dx\\)",
       a: "False", concept: true,
-      why: "Products do not split up." },
+      why: "Products do not split up.", pair: 1 },
+    { q: "\\(\\int(f+g)\\,dx=\\int f\\,dx+\\int g\\,dx\\)",
+      a: "True", concept: true, pair: 1 },
     { q: "A definite integral can be negative.",
-      a: "True", concept: true },
+      a: "True", concept: true, pair: 2 },
+    { q: "A definite integral can't be negative.",
+      a: "False", concept: true,
+      why: "Area below the \\(x\\)-axis counts as negative.", pair: 2 },
     { q: "Every definite integral needs \\(+C\\).",
       a: "False", concept: true,
-      why: "Only indefinite integrals do." },
+      why: "Only indefinite integrals do.", pair: 3 },
+    { q: "Every indefinite integral needs \\(+C\\).",
+      a: "True", concept: true, pair: 3 },
     { q: "Changing \\(a\\) changes the derivative of \\(\\int_a^x f(t)\\,dt\\).",
       a: "False", concept: true,
-      why: "It is \\(f(x)\\) either way." },
+      why: "It is \\(f(x)\\) either way.", pair: 4 },
+    { q: "The derivative of \\(\\int_a^x f(t)\\,dt\\) is the same for any constant \\(a\\).",
+      a: "True", concept: true, pair: 4 },
     { q: "\\(\\int_1^\\infty\\frac1x\\,dx\\) converges.",
       a: "False", concept: true,
-      why: "\\(p=1\\), so it diverges.", bc: true }
+      why: "\\(p=1\\), so it diverges.", bc: true, pair: 5 },
+    { q: "\\(\\int_1^\\infty\\frac1{x^2}\\,dx\\) converges.",
+      a: "True", concept: true, bc: true, pair: 5 }
   ] },
   { n: 7, label: "Differential Equations", color: "#4d7c0f", bcOnly: false, cards: [
     { q: "First step to solve \\(\\frac{dy}{dx}=xy\\)?",
@@ -559,16 +629,29 @@ const UNITS = [
       a: "\\(\\frac L2\\)", bc: true },
     { q: "You can add \\(+C\\) after you solve for \\(y\\).",
       a: "False", concept: true,
-      why: "Add it when you integrate." },
+      why: "Add it when you integrate.", pair: 1 },
+    { q: "You have to add \\(+C\\) when you integrate, before you solve for \\(y\\).",
+      a: "True", concept: true, pair: 1 },
     { q: "\\(\\frac{dy}{dx}=x+y\\) is separable.",
       a: "False", concept: true,
-      why: "You can't split a sum." },
+      why: "You can't split a sum.", pair: 2 },
+    { q: "\\(\\frac{dy}{dx}=xy\\) is separable.",
+      a: "True", concept: true, pair: 2 },
     { q: "For \\(\\frac{dy}{dx}=x^2\\), the slopes in each column are the same.",
-      a: "True", concept: true },
+      a: "True", concept: true, pair: 3 },
+    { q: "For \\(\\frac{dy}{dx}=x^2\\), the slopes in each row are the same.",
+      a: "False", concept: true,
+      why: "The slope depends on \\(x\\), so the columns match.", pair: 3 },
     { q: "Euler's Method underestimates when the curve is concave up.",
-      a: "True", concept: true, bc: true },
+      a: "True", concept: true, bc: true, pair: 4 },
+    { q: "Euler's Method overestimates when the curve is concave up.",
+      a: "False", concept: true,
+      why: "The tangent lines are below the curve.", bc: true, pair: 4 },
     { q: "A logistic population above the carrying capacity decreases.",
-      a: "True", concept: true, bc: true }
+      a: "True", concept: true, bc: true, pair: 5 },
+    { q: "A logistic population above the carrying capacity increases.",
+      a: "False", concept: true,
+      why: "\\(\\frac{dP}{dt}<0\\) when \\(P>L\\).", bc: true, pair: 5 }
   ] },
   { n: 8, label: "Applications of Integration", color: "#9a3412", bcOnly: false, cards: [
     { q: "Average value of \\(f\\) on \\([a,b]\\)",
@@ -599,14 +682,24 @@ const UNITS = [
       a: "\\(\\int_a^b\\sqrt{1+\\left(\\frac{dy}{dx}\\right)^2}\\,dx\\)", bc: true },
     { q: "Average value is always \\(\\frac{f(a)+f(b)}{2}\\).",
       a: "False", concept: true,
-      why: "Use \\(\\frac{1}{b-a}\\int_a^b f(x)\\,dx\\)." },
+      why: "Use \\(\\frac{1}{b-a}\\int_a^b f(x)\\,dx\\).", pair: 1 },
+    { q: "Average value is \\(\\frac{1}{b-a}\\int_a^b f(x)\\,dx\\).",
+      a: "True", concept: true, pair: 1 },
     { q: "For washers, you can use \\((R-r)^2\\).",
       a: "False", concept: true,
-      why: "Square first, then subtract." },
+      why: "Square first, then subtract.", pair: 2 },
+    { q: "For washers, you can use \\(R^2-r^2\\).",
+      a: "True", concept: true, pair: 2 },
     { q: "A particle can have 0 displacement and still travel a positive distance.",
-      a: "True", concept: true },
+      a: "True", concept: true, pair: 3 },
+    { q: "If a particle's displacement is 0, then it did not move.",
+      a: "False", concept: true,
+      why: "It could leave and come back.", pair: 3 },
     { q: "If a region touches the axis of rotation all the way across, use discs.",
-      a: "True", concept: true }
+      a: "True", concept: true, pair: 4 },
+    { q: "If a region touches the axis of rotation all the way across, use washers.",
+      a: "False", concept: true,
+      why: "There is no hole, so use discs.", pair: 4 }
   ] },
   { n: 9, label: "Parametric & Polar", color: "#7e22ce", bcOnly: true, cards: [
     { q: "Parametric \\(\\frac{dy}{dx}\\)",
@@ -641,15 +734,24 @@ const UNITS = [
       a: "\\(\\frac12\\int_\\alpha^\\beta(R^2-r^2)\\,d\\theta\\)" },
     { q: "\\(\\frac{d^2y}{dx^2}=\\frac{y''(t)}{x''(t)}\\)",
       a: "False", concept: true,
-      why: "Differentiate \\(\\frac{dy}{dx}\\), then divide by \\(\\frac{dx}{dt}\\)." },
+      why: "Differentiate \\(\\frac{dy}{dx}\\), then divide by \\(\\frac{dx}{dt}\\).", pair: 1 },
+    { q: "\\(\\frac{d^2y}{dx^2}=\\frac{\\frac{d}{dt}\\left[\\frac{dy}{dx}\\right]}{\\frac{dx}{dt}}\\)",
+      a: "True", concept: true, pair: 1 },
     { q: "A particle is at rest whenever \\(\\frac{dy}{dt}=0\\).",
       a: "False", concept: true,
-      why: "\\(\\frac{dx}{dt}\\) must be 0 too." },
+      why: "\\(\\frac{dx}{dt}\\) must be 0 too.", pair: 2 },
+    { q: "A particle is at rest when \\(\\frac{dx}{dt}\\) and \\(\\frac{dy}{dt}\\) are both 0.",
+      a: "True", concept: true, pair: 2 },
     { q: "Every point has only one pair of polar coordinates.",
       a: "False", concept: true,
-      why: "\\((2,0)\\) and \\((2,2\\pi)\\) are the same point." },
+      why: "\\((2,0)\\) and \\((2,2\\pi)\\) are the same point.", pair: 3 },
+    { q: "In polar coordinates, \\((2,0)\\) and \\((2,2\\pi)\\) are the same point.",
+      a: "True", concept: true, pair: 3 },
     { q: "Velocity is a vector and speed is a number.",
-      a: "True", concept: true }
+      a: "True", concept: true, pair: 4 },
+    { q: "Velocity is a number and speed is a vector.",
+      a: "False", concept: true,
+      why: "It is the other way around.", pair: 4 }
   ] },
   { n: 10, label: "Series", color: "#854d0e", bcOnly: true, cards: [
     { q: "If \\(\\dlim_{n\\to\\infty}a_n\\ne0\\), then \\(\\sum a_n\\) ___.",
@@ -714,17 +816,29 @@ const UNITS = [
       a: "\\(|x|<1\\)" },
     { q: "If \\(a_n\\to0\\), then \\(\\sum a_n\\) converges.",
       a: "False", concept: true,
-      why: "\\(\\sum\\frac1n\\) diverges." },
+      why: "\\(\\sum\\frac1n\\) diverges.", pair: 1 },
+    { q: "If \\(\\sum a_n\\) converges, then \\(a_n\\to0\\).",
+      a: "True", concept: true, pair: 1 },
     { q: "If a series converges absolutely, then it converges.",
-      a: "True", concept: true },
+      a: "True", concept: true, pair: 2 },
+    { q: "If a series converges, then it converges absolutely.",
+      a: "False", concept: true,
+      why: "\\(\\sum\\frac{(-1)^n}{n}\\) converges, but not absolutely.", pair: 2 },
     { q: "A power series does the same thing at both endpoints.",
       a: "False", concept: true,
-      why: "Test each one." },
+      why: "Test each one.", pair: 3 },
+    { q: "A power series can converge at one endpoint and diverge at the other.",
+      a: "True", concept: true, pair: 3 },
     { q: "The Alternating Series Test can prove that a series diverges.",
       a: "False", concept: true,
-      why: "Use the \\(n\\)th Term Test." },
+      why: "Use the \\(n\\)th Term Test.", pair: 4 },
+    { q: "The \\(n\\)th Term Test can prove that a series diverges.",
+      a: "True", concept: true, pair: 4 },
     { q: "A power series always converges at its center.",
-      a: "True", concept: true }
+      a: "True", concept: true, pair: 5 },
+    { q: "A power series can diverge at its center.",
+      a: "False", concept: true,
+      why: "It always converges there.", pair: 5 }
   ] }
 ];
 
@@ -790,8 +904,15 @@ function draw(piles, n) {
   while (out.length < n && piles.some(p => p.length)) for (const p of piles) if (p.length && out.length < n) out.push(p.pop());
   return out.sort((a, b) => a.unit.n - b.unit.n);
 }
+const onePerPair = cards => { const seen = new Set(); return shuffle(cards).filter(c => !c.pair || !seen.has(c.pair) && seen.add(c.pair)); };
+// Facts in order, then the true/false cards mixed up so the two versions are not next to each other
+function mixed(cards) {
+  const tf = cards.filter(c => c.pair), first = shuffle(onePerPair(tf)), rest = shuffle(tf.filter(c => !first.includes(c)));
+  if (rest.length > 1 && first.at(-1).pair === rest[0].pair) rest.push(rest.shift());
+  return [...cards.filter(c => !c.pair), ...first, ...rest];
+}
 function makeQuiz() {
-  const all = pool();
+  const all = pool().map(onePerPair);
   if ($('kind').value !== 'all') return draw(all, 5);
   return [...draw(all.map(p => p.filter(c => !c.concept)), 3), ...draw(all.map(p => p.filter(c => c.concept)), 2)];
 }
@@ -907,7 +1028,7 @@ $('allBtn').onclick = () => { picked = unitsFor().map(u => u.n); writeUnits(); }
 $('units').onchange = readUnits;
 $('units').onkeydown = e => { if (e.key === 'Enter') $('quizBtn').click(); };
 $('quizBtn').onclick = () => readUnits() && start(makeQuiz(), 'Quiz: ' + unitNames());
-$('studyBtn').onclick = () => readUnits() && start(pool().flat(), 'Study: ' + unitNames());
+$('studyBtn').onclick = () => readUnits() && start(pool().map(mixed).flat(), 'Study: ' + unitNames());
 $('boardBtn').onclick = () => readUnits() && start(shuffle(pool().flat()), 'Study: ' + unitNames()) && openBoard();
 $('missBtn').onclick = () => start(missedCards(), 'Cards you missed');
 $('printBtn').onclick = printQuizzes;
