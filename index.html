@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You Gotta Know – AP Calculus Flashcards</title>
+<title>You Gotta Know Flashcards | Mr. Cox's Math Stuff</title>
+<meta name="description" content="Flashcards and printable quizzes for AP Calculus AB, AP Calculus BC, and Algebra 2.">
+<link rel="icon" type="image/png" href="https://pcox44.github.io/math/favicon.png">
 <script>
 window.MathJax = {
   tex: { inlineMath: [['\\(', '\\)']], macros: { dlim: '\\displaystyle\\lim' } },
@@ -12,60 +14,54 @@ window.MathJax = {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style>
-:root { --bg:#eef2ff; --ink:#111827; --muted:#4b5563; --line:#111827; }
+@font-face { font-family:Archivo; src:url(https://pcox44.github.io/math/archivo.woff2) format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap; }
+:root { --bg:#161412; --ink:#161412; --muted:#5b5650; --line:#161412; --t:#ffce2e; --on:#161412; --gap:10px; }
+body.bc { --t:#1769b5; --on:#fff; } body.algebra2 { --t:#d9201f; --on:#fff; }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-body { margin:24px; font-family:Arial, Helvetica, sans-serif; background:var(--bg); color:var(--ink); }
-main, header { max-width:1200px; margin:0 auto 18px; }
-header {
-  padding:24px 20px 18px; text-align:center; border:3px solid var(--line); border-radius:24px;
-  background:linear-gradient(135deg,#fef3c7 0%,#dbeafe 42%,#ede9fe 100%); box-shadow:0 8px 0 rgba(0,0,0,.2);
-}
-h1 { margin:0; font-size:clamp(2.25rem,5vw,4.25rem); letter-spacing:-.04em; line-height:.95; }
-header p { margin:12px 0 0; font-weight:800; color:#1e3a8a; }
+body { margin:0; padding:var(--gap); font-family:Archivo,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); }
+main, header { margin:0 0 var(--gap); }
+header { background:var(--t); color:var(--on); padding:16px 22px 20px; }
+header a { color:inherit; font-weight:700; text-underline-offset:3px; }
+h1 { margin:12px 0 0; font-size:clamp(2.3rem,6vw,5rem); font-weight:850; font-stretch:112%; letter-spacing:-.03em; line-height:.95; }
+header p { margin:10px 0 0; font-weight:600; font-size:1.12rem; }
 button, input, select { font:inherit; }
-button {
-  padding:10px 16px; font-weight:800; border:2px solid #000; border-radius:10px; background:#fff; color:#111827;
-  cursor:pointer; box-shadow:0 3px 0 rgba(0,0,0,.22);
-}
-button:hover { filter:brightness(.94); }
-button:active { transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.22); }
-button:focus-visible, input:focus-visible, select:focus-visible { outline:4px solid #f59e0b; outline-offset:2px; }
-button:disabled { opacity:.45; cursor:not-allowed; }
-.go { background:#15803d; color:#fff; } .study { background:#1d4ed8; color:#fff; }
-.board { background:#6d28d9; color:#fff; } .print { background:#334155; color:#fff; } .again { background:#b91c1c; color:#fff; }
-
-.controls { max-width:1200px; margin:0 auto 20px; padding:18px; background:#fff; border:3px solid var(--line); border-radius:16px; box-shadow:0 6px 0 rgba(0,0,0,.18); }
-.line { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; }
+button { padding:10px 16px; font-weight:750; border:4px solid var(--line); border-radius:0; background:#fff; color:var(--ink); cursor:pointer; }
+button:hover { background:#f3f1ee; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline:4px solid #1769b5; outline-offset:2px; }
+button:disabled { opacity:.4; cursor:not-allowed; }
+.go { background:#ffce2e; } .go:hover { background:#f2bf12; } .study { background:#1769b5; color:#fff; } .study:hover { background:#0f5796; }
+.board { background:#161412; color:#fff; } .board:hover { background:#3a3632; } .again { background:#d9201f; color:#fff; } .again:hover { background:#b01815; }
+.tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap); margin-bottom:var(--gap); }
+.tabs button { border:0; border-bottom:8px solid var(--n); text-align:left; padding:13px 16px; font-size:1.1rem; }
+.tabs button[aria-pressed=true] { background:var(--n); color:var(--no); }
+.controls { margin:0 0 var(--gap); padding:18px; background:#fff; }
+.line { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
 .line + .line { margin-top:14px; }
-.lab { font-weight:900; }
-.seg { display:inline-flex; border:2px solid var(--line); border-radius:999px; overflow:hidden; }
-.seg button { border:0; border-radius:0; box-shadow:none; background:#f3f4f6; }
-.seg button[aria-pressed=true] { background:#111827; color:#fff; }
-.seg button:focus-visible { outline-offset:-5px; }
-.chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-.chip { min-width:46px; padding:9px 12px; border-color:var(--c); color:var(--c); box-shadow:none; }
-.chip[aria-pressed=true] { background:var(--c); color:#fff; border-color:#000; }
-input[type=text], select { padding:9px; border:2px solid var(--line); border-radius:8px; background:#fff; font-weight:700; }
-#units { width:120px; text-align:center; }
-.check { font-weight:800; display:inline-flex; gap:7px; align-items:center; }
-.check input { width:20px; height:20px; }
-.msg { margin:12px 0 0; text-align:center; font-weight:800; color:var(--muted); min-height:1.3em; }
+.lab { font-weight:800; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { min-width:46px; padding:8px 12px; }
+.chip[aria-pressed=true] { background:var(--ink); color:#fff; }
+input[type=text], select { padding:9px; border:3px solid var(--line); border-radius:0; background:#fff; font-weight:650; max-width:100%; }
+#units { width:110px; text-align:center; }
+.check { font-weight:700; display:inline-flex; gap:7px; align-items:center; }
+.check input { width:20px; height:20px; accent-color:var(--ink); }
+.msg { margin:10px 0 0; font-weight:700; color:var(--muted); }
 .msg.bad { color:#b91c1c; }
 
-.bar { max-width:1200px; margin:0 auto 14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
-.bar h2 { margin:0; font-size:1.3rem; }
-.row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:18px; }
+.bar { margin:0 0 var(--gap); background:#fff; padding:12px 18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+.bar h2 { margin:0; font-size:1.5rem; font-weight:850; font-stretch:110%; letter-spacing:-.02em; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); margin-bottom:var(--gap); }
 .card {
-  min-height:150px; padding:20px; border:3px solid #000; border-radius:14px; box-shadow:0 5px 0 rgba(0,0,0,.2);
+  min-height:150px; padding:20px; border:0; border-radius:0;
   font-size:1.25rem; font-weight:700; line-height:1.55; text-align:center; display:flex; flex-direction:column; justify-content:center;
   overflow-x:auto; min-width:0;
 }
-.q { background:var(--c); color:#fff; width:100%; margin:0; white-space:normal; }
-.q:active { transform:none; }
+.q, .q:hover { background:var(--t); color:var(--on); width:100%; margin:0; white-space:normal; }
+.q:hover { box-shadow:inset 0 0 0 8px var(--line); }
 .tag { font-size:.82rem; letter-spacing:.02em; margin-bottom:10px; font-weight:800; }
 .a { background:#fff; }
-.a.closed { background:transparent; border-style:dashed; border-color:#6b7280; box-shadow:none; color:var(--muted); font-size:1rem; }
+.a.closed { background:#2b2825; color:#d8d3cd; font-size:1rem; }
 .why { margin-top:6px; font-size:.8em; font-weight:600; color:var(--muted); }
 .marks { margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
 .marks button { font-size:.95rem; padding:8px 12px; }
@@ -75,9 +71,9 @@ mjx-container { font-weight:400; }
 .nb { white-space:nowrap; }
 
 /* one big card for the board */
-#boardView { position:fixed; inset:0; z-index:20; background:var(--bg); padding:20px; display:flex; flex-direction:column; gap:16px; }
-#boardView .bar { width:100%; max-width:none; margin:0; }
-#boardView .stage { flex:1; min-height:0; display:grid; grid-template-rows:1fr 1fr; gap:16px; }
+#boardView { position:fixed; inset:0; z-index:20; background:var(--bg); padding:var(--gap); display:flex; flex-direction:column; gap:var(--gap); }
+#boardView .bar { width:100%; margin:0; }
+#boardView .stage { flex:1; min-height:0; display:grid; grid-template-rows:1fr 1fr; gap:var(--gap); }
 #boardView .card { font-size:clamp(1.4rem,3.2vw,2.7rem); min-height:0; overflow:auto; justify-content:safe center; }
 #boardView .tag { font-size:1.1rem; }
 #boardView .a.closed { font-size:1.4rem; }
@@ -103,13 +99,12 @@ li::marker { font-weight:700; }
 .mini.key li { padding-bottom:0; border:0 !important; margin:0 !important; }
 
 @media (max-width:760px) {
-  body { margin:12px; } .row { grid-template-columns:1fr; gap:10px; } .card { font-size:1.08rem; min-height:110px; padding:16px; }
+  :root { --gap:7px; } header { padding:12px 14px 16px; } .tabs button { padding:10px; font-size:1rem; } .row { grid-template-columns:1fr; gap:10px; } .card { font-size:1.08rem; min-height:110px; padding:16px; }
 }
-@media (prefers-reduced-motion:reduce) { button:active { transform:none; } }
 @media print {
   @page { size:letter portrait; margin:.25in; }
-  body { margin:0; background:#fff; }
-  .controls, .marks, .bar button { display:none; }
+  body { padding:0; background:#fff; }
+  .controls, .tabs, .marks, .bar button { display:none; }
   .row { break-inside:avoid; }
   .q { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body.quizzes > * { display:none !important; }
@@ -121,16 +116,16 @@ li::marker { font-weight:700; }
 </head>
 <body>
 <header>
+  <a href="https://pcox44.github.io/math/">Mr. Cox's Math Stuff</a>
   <h1>You Gotta Know</h1>
-  <p>AP Calculus flashcards for AB and BC</p>
+  <p>Flashcards and quizzes for each unit</p>
 </header>
+<div class="tabs" role="group" aria-label="Course">
+  <button id="abBtn" style="--n:#ffce2e;--no:#161412" aria-pressed="true">AP Calculus AB</button><button id="bcBtn" style="--n:#1769b5;--no:#fff" aria-pressed="false">AP Calculus BC</button><button id="a2Btn" style="--n:#d9201f;--no:#fff" aria-pressed="false">Algebra 2</button>
+</div>
 
 <section class="controls" aria-label="Choose cards">
   <div class="line">
-    <span class="lab" id="courseLab">Course:</span>
-    <div class="seg" role="group" aria-labelledby="courseLab">
-      <button id="abBtn" aria-pressed="true">AB</button><button id="bcBtn" aria-pressed="false">BC</button>
-    </div>
     <label class="lab" for="kind">Cards:</label>
     <select id="kind">
       <option value="all">Facts and true/false</option>
@@ -169,6 +164,7 @@ li::marker { font-weight:700; }
 <div id="boardView" role="dialog" aria-modal="true" aria-label="One card at a time" hidden></div>
 <div id="printArea" aria-hidden="true"></div>
 
+<script src="algebra2.js"></script>
 <script>
 // Each card has a question (q) and an answer (a). concept:true marks a true/false card, and why is its short reason. bc:true shows only in BC.
 // Every true/false idea has a true card and a false card with the same pair number. A quiz picks one of the two at random.
@@ -853,9 +849,9 @@ let known = new Set();
 
 // Full-size fractions, limits, and sums everywhere
 const big = s => s.replace(/<(?!br>)/g, '&lt;').replace(/(\\\((?:(?!\\\)).)*=\\\)) ___([.,]?)/g, '<span class="nb">$1 ___$2</span>').replaceAll('\\(', '\\(\\displaystyle ');
-UNITS.forEach(u => u.cards.forEach(c => { c.unit = u; c.id = u.n + '|' + c.q; c.q = big(c.q); c.a = big(c.a); if (c.why) c.why = big(c.why); }));
+UNITS.concat(ALGEBRA2).forEach(u => u.cards.forEach(c => { c.unit = u; c.id = (ALGEBRA2.includes(u) ? 'a2-' : '') + u.n + '|' + c.q; c.q = big(c.q); c.a = big(c.a); if (c.why) c.why = big(c.why); }));
 
-const unitsFor = () => UNITS.filter(u => course === 'BC' || !u.bcOnly);
+const unitsFor = () => course === 'A2' ? ALGEBRA2 : UNITS.filter(u => course === 'BC' || !u.bcOnly);
 const cardsIn = u => u.cards.filter(c => (course === 'BC' || !c.bc) && ($('kind').value === 'all' || !!c.concept === ($('kind').value === 'concept')));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const say = (t, bad) => { $('msg').textContent = t; $('msg').classList.toggle('bad', !!bad); };
@@ -878,7 +874,7 @@ function readUnits() {
   drawChips();
   if (bad.length) {
     const bcUnit = course === 'AB' && bad.some(n => n === 9 || n === 10);
-    say(bcUnit ? 'Units 9 and 10 are BC only. Switch to BC to use them.' : `I can't find unit ${bad.join(', ')}. Use units 0 to ${ok.at(-1)}, like 0-4 or 1,2,3.`, true);
+    say(bcUnit ? 'Units 9 and 10 are BC only. Switch to BC to use them.' : `I can't find unit ${bad.join(', ')}. Use units ${ok[0]} to ${ok.at(-1)}, like ${ok[0]}-4 or 1,2,3.`, true);
   } else if (!picked.length) say('Pick at least one unit.', true);
   else say('');
   return !bad.length && picked.length > 0;
@@ -1017,12 +1013,15 @@ window.addEventListener('afterprint', () => { document.body.classList.remove('qu
 
 // ---- buttons
 function setCourse(c) {
-  course = c; $('abBtn').setAttribute('aria-pressed', c === 'AB'); $('bcBtn').setAttribute('aria-pressed', c === 'BC');
-  picked = picked.filter(n => c === 'BC' || n <= 8); if (!picked.length) picked = [0];
+  course = c; for (const [k, v] of [['ab', 'AB'], ['bc', 'BC'], ['a2', 'A2']]) $(k + 'Btn').setAttribute('aria-pressed', v === c);
+  document.body.className = c === 'A2' ? 'algebra2' : c.toLowerCase();
+  const ok = unitsFor().map(u => u.n); picked = picked.filter(n => ok.includes(n)); if (!picked.length) picked = [ok[0]];
   $('chips').innerHTML = ''; writeUnits(); missButton();
 }
-$('abBtn').onclick = () => { setCourse('AB'); start(makeQuiz(), 'Quiz: ' + unitNames()); };
-$('bcBtn').onclick = () => { setCourse('BC'); start(makeQuiz(), 'Quiz: ' + unitNames()); };
+const HASH = { AB: 'ab', BC: 'bc', A2: 'algebra2' }, fromHash = () => Object.keys(HASH).find(k => '#' + HASH[k] === location.hash.toLowerCase());
+const go = c => { setCourse(c); start(makeQuiz(), 'Quiz: ' + unitNames()); try { history.replaceState(null, '', '#' + HASH[c]); } catch {} };
+$('abBtn').onclick = () => go('AB'); $('bcBtn').onclick = () => go('BC'); $('a2Btn').onclick = () => go('A2');
+window.addEventListener('hashchange', () => { const c = fromHash(); if (c && c !== course) go(c); });
 $('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = +b.dataset.n; picked = picked.includes(n) ? picked.filter(x => x !== n) : [...picked, n].sort((x, y) => x - y); writeUnits(); };
 $('allBtn').onclick = () => { picked = unitsFor().map(u => u.n); writeUnits(); };
 $('units').onchange = readUnits;
@@ -1040,8 +1039,8 @@ $('cards').onclick = e => {
 };
 $('boardView').addEventListener('click', e => { const m = e.target.closest('[data-mark]'); if (m) { mark(at, m.dataset.mark === 'yes'); at < shown.length - 1 ? step(1) : markButtons(m.parentElement, at); } });
 
-drawChips(); missButton();
-window.addEventListener('load', () => start(makeQuiz(), 'Quiz: Unit 0'));
+setCourse(fromHash() || 'AB');
+window.addEventListener('load', () => start(makeQuiz(), 'Quiz: ' + unitNames()));
 </script>
 </body>
 </html>
