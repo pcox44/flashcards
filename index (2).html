@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Gotta Know – AP Calculus Flashcards</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], macros: { dlim: '\\displaystyle\\lim' } },
+  startup: { typeset: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root { --bg:#eef2ff; --ink:#111827; --muted:#4b5563; --line:#111827; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:24px; font-family:Arial, Helvetica, sans-serif; background:var(--bg); color:var(--ink); }
+main, header { max-width:1200px; margin:0 auto 18px; }
+header {
+  padding:24px 20px 18px; text-align:center; border:3px solid var(--line); border-radius:24px;
+  background:linear-gradient(135deg,#fef3c7 0%,#dbeafe 42%,#ede9fe 100%); box-shadow:0 8px 0 rgba(0,0,0,.2);
+}
+h1 { margin:0; font-size:clamp(2.25rem,5vw,4.25rem); letter-spacing:-.04em; line-height:.95; }
+header p { margin:12px 0 0; font-weight:800; color:#1e3a8a; }
+button, input, select { font:inherit; }
+button {
+  padding:10px 16px; font-weight:800; border:2px solid #000; border-radius:10px; background:#fff; color:#111827;
+  cursor:pointer; box-shadow:0 3px 0 rgba(0,0,0,.22);
+}
+button:hover { filter:brightness(.94); }
+button:active { transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.22); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline:4px solid #f59e0b; outline-offset:2px; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.go { background:#15803d; color:#fff; } .study { background:#1d4ed8; color:#fff; }
+.board { background:#6d28d9; color:#fff; } .print { background:#334155; color:#fff; } .again { background:#b91c1c; color:#fff; }
+
+.controls { max-width:1200px; margin:0 auto 20px; padding:18px; background:#fff; border:3px solid var(--line); border-radius:16px; box-shadow:0 6px 0 rgba(0,0,0,.18); }
+.line { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; }
+.line + .line { margin-top:14px; }
+.lab { font-weight:900; }
+.seg { display:inline-flex; border:2px solid var(--line); border-radius:999px; overflow:hidden; }
+.seg button { border:0; border-radius:0; box-shadow:none; background:#f3f4f6; }
+.seg button[aria-pressed=true] { background:#111827; color:#fff; }
+.seg button:focus-visible { outline-offset:-5px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.chip { min-width:46px; padding:9px 12px; border-color:var(--c); color:var(--c); box-shadow:none; }
+.chip[aria-pressed=true] { background:var(--c); color:#fff; border-color:#000; }
+input[type=text], select { padding:9px; border:2px solid var(--line); border-radius:8px; background:#fff; font-weight:700; }
+#units { width:120px; text-align:center; }
+.check { font-weight:800; display:inline-flex; gap:7px; align-items:center; }
+.check input { width:20px; height:20px; }
+.msg { margin:12px 0 0; text-align:center; font-weight:800; color:var(--muted); min-height:1.3em; }
+.msg.bad { color:#b91c1c; }
+
+.bar { max-width:1200px; margin:0 auto 14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+.bar h2 { margin:0; font-size:1.3rem; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:18px; }
+.card {
+  min-height:150px; padding:20px; border:3px solid #000; border-radius:14px; box-shadow:0 5px 0 rgba(0,0,0,.2);
+  font-size:1.25rem; font-weight:700; line-height:1.55; text-align:center; display:flex; flex-direction:column; justify-content:center;
+  overflow-x:auto; min-width:0;
+}
+.q { background:var(--c); color:#fff; width:100%; margin:0; white-space:normal; }
+.q:active { transform:none; }
+.tag { font-size:.82rem; letter-spacing:.02em; margin-bottom:10px; font-weight:800; }
+.a { background:#fff; }
+.a.closed { background:transparent; border-style:dashed; border-color:#6b7280; box-shadow:none; color:var(--muted); font-size:1rem; }
+.why { margin-top:6px; font-size:.8em; font-weight:600; color:var(--muted); }
+.marks { margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.marks button { font-size:.95rem; padding:8px 12px; }
+.marks button[aria-pressed=true].yes { background:#15803d; color:#fff; }
+.marks button[aria-pressed=true].no { background:#b91c1c; color:#fff; }
+mjx-container { font-weight:400; }
+.nb { white-space:nowrap; }
+
+/* one big card for the board */
+#boardView { position:fixed; inset:0; z-index:20; background:var(--bg); padding:20px; display:flex; flex-direction:column; gap:16px; }
+#boardView .bar { width:100%; max-width:none; margin:0; }
+#boardView .stage { flex:1; min-height:0; display:grid; grid-template-rows:1fr 1fr; gap:16px; }
+#boardView .card { font-size:clamp(1.4rem,3.2vw,2.7rem); min-height:0; overflow:auto; justify-content:safe center; }
+#boardView .tag { font-size:1.1rem; }
+#boardView .a.closed { font-size:1.4rem; }
+
+/* printed quizzes: laid out off screen first so long questions can be sized to fit */
+#printArea { position:absolute; left:-9999px; top:0; width:8in; }
+.sheet { width:8in; height:10.4in; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:.4in; overflow:hidden; background:#fff; color:#000; }
+.mini { border:1.5px solid #000; border-radius:8px; padding:.11in .13in; overflow:hidden; min-width:0; min-height:0; display:flex; flex-direction:column; font-size:11pt; line-height:1.25; }
+.mini h3 { margin:0 0 .05in; padding-bottom:.03in; font-size:11.5pt; border-bottom:1.2px solid #000; display:flex; justify-content:space-between; }
+.mini .name { display:flex; justify-content:space-between; margin-bottom:.07in; font-size:9pt; }
+.mini ol { margin:0; padding-left:.2in; flex:1; min-height:0; display:flex; flex-direction:column; }
+.mini li { flex:1 0 auto; padding-bottom:.05in; }
+.mini li:not(:last-child) { border-bottom:.7px solid #999; margin-bottom:.05in; }
+.mini .gap { height:.27in; }
+.mini b { font-size:.85em; }
+.pick { float:right; margin-left:.1in; white-space:nowrap; }
+.pick i { display:inline-block; width:.24in; height:.24in; line-height:.22in; margin-left:.07in; border:1.2px solid #000; border-radius:50%; text-align:center; font-style:normal; font-weight:700; }
+li::marker { font-weight:700; }
+.code { align-self:flex-end; font-size:6.5pt; line-height:1; color:#777; }
+.sheet.keys { grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(5,1fr); gap:.1in; }
+.mini.key { font-size:9pt; padding:.06in .08in; }
+.mini.key h3 { font-size:9.5pt; margin-bottom:.03in; }
+.mini.key li { padding-bottom:0; border:0 !important; margin:0 !important; }
+
+@media (max-width:760px) {
+  body { margin:12px; } .row { grid-template-columns:1fr; gap:10px; } .card { font-size:1.08rem; min-height:110px; padding:16px; }
+}
+@media (prefers-reduced-motion:reduce) { button:active { transform:none; } }
+@media print {
+  @page { size:letter portrait; margin:.25in; }
+  body { margin:0; background:#fff; }
+  .controls, .marks, .bar button { display:none; }
+  .row { break-inside:avoid; }
+  .q { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body.quizzes > * { display:none !important; }
+  body.quizzes > #printArea { display:block !important; position:static; }
+  .sheet { break-after:page; break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sheet:last-child { break-after:auto; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>You Gotta Know</h1>
+  <p>AP Calculus flashcards for AB and BC</p>
+</header>
+
+<section class="controls" aria-label="Choose cards">
+  <div class="line">
+    <span class="lab" id="courseLab">Course:</span>
+    <div class="seg" role="group" aria-labelledby="courseLab">
+      <button id="abBtn" aria-pressed="true">AB</button><button id="bcBtn" aria-pressed="false">BC</button>
+    </div>
+    <label class="lab" for="kind">Cards:</label>
+    <select id="kind">
+      <option value="all">Facts and true/false</option>
+      <option value="fact">Facts only</option>
+      <option value="concept">True/false only</option>
+    </select>
+  </div>
+  <div class="line">
+    <label class="lab" for="units">Units:</label>
+    <input type="text" id="units" value="0" inputmode="text" autocomplete="off" placeholder="0-4">
+    <div class="chips" id="chips" role="group" aria-label="Pick units"></div>
+    <button id="allBtn">All units</button>
+  </div>
+  <div class="line">
+    <button class="go" id="quizBtn">New 5-question quiz</button>
+    <button class="study" id="studyBtn">Study every card</button>
+    <button class="board" id="boardBtn">One card at a time</button>
+    <button class="again" id="missBtn" hidden>Review missed cards</button>
+  </div>
+  <div class="line">
+    <button class="print" id="printBtn">Print quizzes</button>
+    <select id="pages" aria-label="How many pages to print">
+      <option value="5">5 pages (20 quizzes)</option>
+      <option value="12">12 pages, good for double-sided (48 quizzes)</option>
+    </select>
+    <label class="check"><input type="checkbox" id="keyBox" checked> Include answer key</label>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+</section>
+
+<main id="main">
+  <div class="bar"><h2 id="title"></h2><div class="line"><button id="showBtn">Show all answers</button></div></div>
+  <div id="cards"></div>
+</main>
+
+<div id="boardView" role="dialog" aria-modal="true" aria-label="One card at a time" hidden></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+// Each card has a question (q) and an answer (a). concept:true marks a true/false card, and why is its short reason. bc:true shows only in BC.
+const UNITS = [
+  { n: 0, label: "Pre-Calculus", color: "#b91c1c", bcOnly: false, cards: [
+    { q: "On the unit circle: \\(\\sin\\theta=\\) ___, \\(\\cos\\theta=\\) ___, \\(\\tan\\theta=\\) ___",
+      a: "\\(y\\), \\(x\\), \\(\\frac yx\\)" },
+    { q: "\\(\\sec\\theta=\\frac{1}{?}\\), \\(\\csc\\theta=\\frac{1}{?}\\), \\(\\cot\\theta=\\frac{1}{?}\\)",
+      a: "\\(\\cos\\theta\\), \\(\\sin\\theta\\), \\(\\tan\\theta\\)" },
+    { q: "\\(\\sin^2\\theta+\\cos^2\\theta=\\) ___ and \\(\\frac{\\sin\\theta}{\\cos\\theta}=\\) ___",
+      a: "\\(1\\), \\(\\tan\\theta\\)" },
+    { q: "\\(\\sin 0=\\) ___, \\(\\cos 0=\\) ___, \\(\\tan 0=\\) ___",
+      a: "\\(0\\), \\(1\\), \\(0\\)" },
+    { q: "\\(\\sin\\frac{\\pi}{2}=\\) ___, \\(\\cos\\frac{\\pi}{2}=\\) ___, \\(\\tan\\frac{\\pi}{2}=\\) ___",
+      a: "\\(1\\), \\(0\\), undefined" },
+    { q: "\\(\\sin\\pi=\\) ___, \\(\\cos\\pi=\\) ___, \\(\\tan\\pi=\\) ___",
+      a: "\\(0\\), \\(-1\\), \\(0\\)" },
+    { q: "\\(\\sin\\frac{3\\pi}{2}=\\) ___, \\(\\cos\\frac{3\\pi}{2}=\\) ___",
+      a: "\\(-1\\), \\(0\\)" },
+    { q: "\\(\\sin\\frac{\\pi}{6}=\\) ___, \\(\\sin\\frac{\\pi}{4}=\\) ___, \\(\\sin\\frac{\\pi}{3}=\\) ___",
+      a: "\\(\\frac12\\), \\(\\frac{\\sqrt2}{2}\\), \\(\\frac{\\sqrt3}{2}\\)" },
+    { q: "On \\([0,2\\pi)\\), \\(\\sin x=\\cos x\\) at \\(x=\\) ___ and ___",
+      a: "\\(\\frac{\\pi}{4}\\), \\(\\frac{5\\pi}{4}\\)" },
+    { q: "\\(e^0=\\) ___, \\(\\ln 1=\\) ___, \\(\\ln e=\\) ___",
+      a: "\\(1\\), \\(0\\), \\(1\\)" },
+    { q: "\\(4^{3/2}=\\) ___ and \\(8^{2/3}=\\) ___",
+      a: "\\(8\\), \\(4\\)" },
+    { q: "\\(\\ln x+\\ln y=\\) ___, \\(\\ln x-\\ln y=\\) ___, \\(n\\ln x=\\) ___",
+      a: "\\(\\ln(xy)\\), \\(\\ln\\left(\\frac xy\\right)\\), \\(\\ln(x^n)\\)" },
+    { q: "\\(a^m\\cdot a^n=\\) ___, \\(\\frac{a^m}{a^n}=\\) ___, \\((a^m)^n=\\) ___",
+      a: "\\(a^{m+n}\\), \\(a^{m-n}\\), \\(a^{mn}\\)" },
+    { q: "\\(a^0=\\) ___, \\(a^{-n}=\\) ___, \\(a^{1/n}=\\) ___",
+      a: "\\(1\\), \\(\\frac{1}{a^n}\\), \\(\\sqrt[n]{a}\\)" },
+    { q: "Factor: \\(x^2-c^2=\\) ___ and \\(x^2+bx=\\) ___",
+      a: "\\((x+c)(x-c)\\), \\(x(x+b)\\)" },
+    { q: "Average rate of change (slope) of \\(f\\) on \\([a,b]\\)",
+      a: "\\(\\frac{f(b)-f(a)}{b-a}\\)" },
+    { q: "Slope-intercept form: ___. Point-slope form: ___.",
+      a: "\\(y=mx+b\\), \\(y-y_1=m(x-x_1)\\)" },
+    { q: "\\(y=c\\) is a ___ line. \\(x=c\\) is a ___ line.",
+      a: "Horizontal, vertical" },
+    { q: "Horizontal asymptotes: bottom heavy ___, top heavy ___, same degree ___",
+      a: "\\(y=0\\), none, ratio of leading coefficients" },
+    { q: "A factor cancels completely: ___. A factor is left on the bottom: ___.",
+      a: "Hole, vertical asymptote" },
+    { q: "Area: triangle ___, trapezoid ___, circle ___",
+      a: "\\(\\frac12bh\\), \\(\\frac12(b_1+b_2)h\\), \\(\\pi r^2\\)" },
+    { q: "Volume: cylinder ___, cone ___, sphere ___",
+      a: "\\(\\pi r^2h\\), \\(\\frac13\\pi r^2h\\), \\(\\frac43\\pi r^3\\)" },
+    { q: "A smile is concave ___. A frown is concave ___. They switch at a ___.",
+      a: "Up, down, point of inflection" },
+    { q: "\\(f(-x)=f(x)\\) means \\(f\\) is ___. \\(f(-x)=-f(x)\\) means \\(f\\) is ___.",
+      a: "Even, odd" },
+    { q: "If \\(f\\) and \\(g\\) are inverses, \\(f(g(x))=\\) ___",
+      a: "\\(x\\)" },
+    { q: "\\((a+b)^2=a^2+b^2\\)",
+      a: "False", concept: true,
+      why: "You need the middle term, \\(2ab\\)." },
+    { q: "\\(\\sqrt{x^2}=x\\) for every \\(x\\).",
+      a: "False", concept: true,
+      why: "It equals \\(|x|\\)." },
+    { q: "\\(\\ln(x+y)=\\ln x+\\ln y\\)",
+      a: "False", concept: true,
+      why: "\\(\\ln x+\\ln y=\\ln(xy)\\)" },
+    { q: "\\(\\frac05\\) is undefined.",
+      a: "False", concept: true,
+      why: "\\(\\frac05=0\\). Only \\(\\frac50\\) is undefined." },
+    { q: "\\(a^x\\) is always positive when \\(a>0\\).",
+      a: "True", concept: true }
+  ] },
+  { n: 1, label: "Limits & Continuity", color: "#c2410c", bcOnly: false, cards: [
+    { q: "A limit exists when the left and right limits are ___.",
+      a: "Equal" },
+    { q: "To be continuous at \\(c\\), the limit at \\(c\\) must equal ___.",
+      a: "\\(f(c)\\)" },
+    { q: "A hole is a ___ discontinuity.",
+      a: "Removable" },
+    { q: "A jump is a ___ discontinuity.",
+      a: "Non-removable" },
+    { q: "\\(\\dlim_{x\\to c}f(x)=\\infty\\) means there is a ___ at \\(x=c\\).",
+      a: "Vertical asymptote" },
+    { q: "\\(\\dlim_{x\\to\\infty}f(x)=L\\) means there is a ___ at \\(y=L\\).",
+      a: "Horizontal asymptote" },
+    { q: "\\(f\\) is continuous on \\([a,b]\\), so it hits every \\(y\\)-value between \\(f(a)\\) and \\(f(b)\\). Which theorem?",
+      a: "IVT (Intermediate Value Theorem)" },
+    { q: "What must be true about \\(f\\) to use the IVT?",
+      a: "Continuous on \\([a,b]\\)" },
+    { q: "\\(g(x)\\le f(x)\\le h(x)\\), and \\(g\\) and \\(h\\) have the same limit. Which theorem?",
+      a: "Squeeze Theorem" },
+    { q: "\\(\\dlim_{x\\to0}\\frac{\\sin x}{x}\\)",
+      a: "\\(1\\)" },
+    { q: "\\(\\dlim_{x\\to0}\\frac{1-\\cos x}{x}\\)",
+      a: "\\(0\\)" },
+    { q: "Which grows faster as \\(x\\to\\infty\\): \\(e^x\\) or \\(x^{100}\\)?",
+      a: "\\(e^x\\)" },
+    { q: "Which grows faster as \\(x\\to\\infty\\): \\(\\ln x\\) or \\(x\\)?",
+      a: "\\(x\\)" },
+    { q: "You plug in and get \\(\\frac50\\). What is on the graph?",
+      a: "Vertical asymptote" },
+    { q: "You plug in and get \\(\\frac00\\). What does it mean?",
+      a: "Do more work" },
+    { q: "If \\(f(3)=5\\), then \\(\\dlim_{x\\to3}f(x)=5\\).",
+      a: "False", concept: true,
+      why: "A limit is about what happens near 3, not at 3." },
+    { q: "If a limit exists at \\(c\\), then \\(f\\) is continuous at \\(c\\).",
+      a: "False", concept: true,
+      why: "There could be a hole." },
+    { q: "If you plug in and get \\(\\frac00\\), the limit does not exist.",
+      a: "False", concept: true,
+      why: "You need to do more work." },
+    { q: "A graph can cross its horizontal asymptote.",
+      a: "True", concept: true },
+    { q: "The IVT tells you exactly where \\(c\\) is.",
+      a: "False", concept: true,
+      why: "It only says that \\(c\\) exists." }
+  ] },
+  { n: 2, label: "Derivative Definition & Rules", color: "#6d28d9", bcOnly: false, cards: [
+    { q: "Limit definition of \\(f'(x)\\)",
+      a: "\\(\\dlim_{h\\to0}\\frac{f(x+h)-f(x)}{h}\\)" },
+    { q: "Alternate definition of \\(f'(c)\\)",
+      a: "\\(\\dlim_{x\\to c}\\frac{f(x)-f(c)}{x-c}\\)" },
+    { q: "A derivative is the slope of the ___ line.",
+      a: "Tangent" },
+    { q: "Average rate of change is the slope of the ___ line.",
+      a: "Secant" },
+    { q: "If \\(f\\) is differentiable, then \\(f\\) is also ___.",
+      a: "Continuous" },
+    { q: "Name one place a derivative does not exist.",
+      a: "Corner, cusp, discontinuity, or vertical tangent" },
+    { q: "\\(\\frac{d}{dx}[x^n]\\)",
+      a: "\\(nx^{n-1}\\)" },
+    { q: "\\(\\frac{d}{dx}[f\\cdot g]\\)",
+      a: "\\(f'g+fg'\\)" },
+    { q: "\\(\\frac{d}{dx}\\left[\\frac fg\\right]\\)",
+      a: "\\(\\frac{gf'-fg'}{g^2}\\)" },
+    { q: "\\(\\frac{d}{dx}[\\sin x]\\)",
+      a: "\\(\\cos x\\)" },
+    { q: "\\(\\frac{d}{dx}[\\cos x]\\)",
+      a: "\\(-\\sin x\\)" },
+    { q: "\\(\\frac{d}{dx}[\\tan x]\\)",
+      a: "\\(\\sec^2x\\)" },
+    { q: "\\(\\frac{d}{dx}[\\sec x]\\)",
+      a: "\\(\\sec x\\tan x\\)" },
+    { q: "\\(\\frac{d}{dx}[\\csc x]\\)",
+      a: "\\(-\\csc x\\cot x\\)" },
+    { q: "\\(\\frac{d}{dx}[\\cot x]\\)",
+      a: "\\(-\\csc^2x\\)" },
+    { q: "\\(\\frac{d}{dx}[e^x]\\)",
+      a: "\\(e^x\\)" },
+    { q: "\\(\\frac{d}{dx}[\\ln x]\\)",
+      a: "\\(\\frac1x\\)" },
+    { q: "\\(\\frac{d}{dx}\\left[\\sqrt x\\right]\\)",
+      a: "\\(\\frac{1}{2\\sqrt x}\\)" },
+    { q: "\\(\\frac{d}{dx}\\left[\\frac1x\\right]\\)",
+      a: "\\(-\\frac{1}{x^2}\\)" },
+    { q: "Tangent line to \\(f\\) at \\(x=a\\)",
+      a: "\\(y-f(a)=f'(a)(x-a)\\)" },
+    { q: "If \\(f\\) is continuous at \\(c\\), then \\(f\\) is differentiable at \\(c\\).",
+      a: "False", concept: true,
+      why: "\\(|x|\\) has a corner at 0." },
+    { q: "\\(f'(3)\\) is the height of the graph at \\(x=3\\).",
+      a: "False", concept: true,
+      why: "It is the slope." },
+    { q: "\\(\\frac{d}{dx}[f\\cdot g]=f'\\cdot g'\\)",
+      a: "False", concept: true,
+      why: "Use the Product Rule." },
+    { q: "You can use the Power Rule on \\(2^x\\).",
+      a: "False", concept: true,
+      why: "The variable is in the exponent." },
+    { q: "The slope of \\(e^x\\) at any point equals its height.",
+      a: "True", concept: true }
+  ] },
+  { n: 3, label: "Chain, Implicit & Inverses", color: "#15803d", bcOnly: false, cards: [
+    { q: "\\(\\frac{d}{dx}[f(g(x))]\\)",
+      a: "\\(f'(g(x))\\cdot g'(x)\\)" },
+    { q: "\\(\\frac{d}{dx}[y^2]\\)",
+      a: "\\(2y\\frac{dy}{dx}\\)" },
+    { q: "\\(\\frac{d}{dx}[xy]\\)",
+      a: "\\(x\\frac{dy}{dx}+y\\)" },
+    { q: "If \\(g\\) is the inverse of \\(f\\), \\(g'(x)=\\) ?",
+      a: "\\(\\frac{1}{f'(g(x))}\\)" },
+    { q: "\\(\\frac{d}{dx}[a^x]\\)",
+      a: "\\(a^x\\ln a\\)" },
+    { q: "\\(\\frac{d}{dx}[\\log_a x]\\)",
+      a: "\\(\\frac{1}{x\\ln a}\\)" },
+    { q: "\\(\\frac{d}{dx}[\\arcsin x]\\)",
+      a: "\\(\\frac{1}{\\sqrt{1-x^2}}\\)" },
+    { q: "\\(\\frac{d}{dx}[\\arccos x]\\)",
+      a: "\\(-\\frac{1}{\\sqrt{1-x^2}}\\)" },
+    { q: "\\(\\frac{d}{dx}[\\arctan x]\\)",
+      a: "\\(\\frac{1}{1+x^2}\\)" },
+    { q: "\\(\\frac{d}{dx}[\\sin(3x)]\\)",
+      a: "\\(3\\cos(3x)\\)" },
+    { q: "\\(\\frac{d}{dx}[e^{5x}]\\)",
+      a: "\\(5e^{5x}\\)" },
+    { q: "\\(\\frac{d}{dx}[\\ln u]\\)",
+      a: "\\(\\frac{u'}{u}\\)" },
+    { q: "\\(\\frac{d}{dx}[f(3x)]=f'(3x)\\)",
+      a: "False", concept: true,
+      why: "Multiply by 3." },
+    { q: "\\(\\frac{d^2y}{dx^2}=\\left(\\frac{dy}{dx}\\right)^2\\)",
+      a: "False", concept: true,
+      why: "It is the derivative of the derivative." },
+    { q: "Inverse functions have reciprocal slopes at matching points.",
+      a: "True", concept: true }
+  ] },
+  { n: 4, label: "Derivative Applications", color: "#0369a1", bcOnly: false, cards: [
+    { q: "The derivative of position is ___.",
+      a: "Velocity" },
+    { q: "The derivative of velocity is ___.",
+      a: "Acceleration" },
+    { q: "A particle is at rest when ___.",
+      a: "\\(v(t)=0\\)" },
+    { q: "Speed, in terms of \\(v(t)\\)",
+      a: "\\(|v(t)|\\)" },
+    { q: "Speed is increasing when \\(v\\) and \\(a\\) have ___ signs.",
+      a: "The same" },
+    { q: "Speed is decreasing when \\(v\\) and \\(a\\) have ___ signs.",
+      a: "Opposite" },
+    { q: "\\(v(t)<0\\) means the particle is moving ___.",
+      a: "Left" },
+    { q: "\\(\\frac{d}{dt}\\left[x^2+y^2=z^2\\right]\\)",
+      a: "\\(2x\\frac{dx}{dt}+2y\\frac{dy}{dt}=2z\\frac{dz}{dt}\\)" },
+    { q: "Tangent line approximation of \\(f\\) near \\(x=a\\)",
+      a: "\\(f(a)+f'(a)(x-a)\\)" },
+    { q: "\\(f\\) is concave down. Is the tangent line an over or underestimate?",
+      a: "Overestimate" },
+    { q: "\\(f\\) is concave up. Is the tangent line an over or underestimate?",
+      a: "Underestimate" },
+    { q: "You get \\(\\frac00\\) or \\(\\frac\\infty\\infty\\). Which rule can you use?",
+      a: "L'Hospital's Rule" },
+    { q: "\\(f\\) is in gallons and \\(t\\) is in hours. Units for \\(f'(t)\\)?",
+      a: "Gallons per hour" },
+    { q: "If velocity is negative, the particle is slowing down.",
+      a: "False", concept: true,
+      why: "It is moving left." },
+    { q: "In related rates, plug in changing values before you differentiate.",
+      a: "False", concept: true,
+      why: "Differentiate first." },
+    { q: "L'Hospital's Rule uses the Quotient Rule.",
+      a: "False", concept: true,
+      why: "Differentiate the top and bottom separately." },
+    { q: "A rate of \\(-5\\) is a faster change than a rate of \\(-3\\).",
+      a: "True", concept: true }
+  ] },
+  { n: 5, label: "Derivative Analysis", color: "#be185d", bcOnly: false, cards: [
+    { q: "At a critical value, \\(f'(x)\\) is ___ or ___.",
+      a: "0 or undefined" },
+    { q: "\\(f'>0\\) means \\(f\\) is ___.",
+      a: "Increasing" },
+    { q: "\\(f'<0\\) means \\(f\\) is ___.",
+      a: "Decreasing" },
+    { q: "\\(f'\\) changes from \\(+\\) to \\(-\\). What does \\(f\\) have?",
+      a: "Relative maximum" },
+    { q: "\\(f'\\) changes from \\(-\\) to \\(+\\). What does \\(f\\) have?",
+      a: "Relative minimum" },
+    { q: "\\(f''>0\\) means \\(f\\) is ___.",
+      a: "Concave up" },
+    { q: "\\(f''<0\\) means \\(f\\) is ___.",
+      a: "Concave down" },
+    { q: "\\(f'\\) is increasing, so \\(f\\) is ___.",
+      a: "Concave up" },
+    { q: "\\(f''\\) changes sign. What does \\(f\\) have?",
+      a: "Point of inflection" },
+    { q: "\\(f'(c)=0\\) and \\(f''(c)>0\\). Max or min?",
+      a: "Relative minimum" },
+    { q: "\\(f'(c)=0\\) and \\(f''(c)<0\\). Max or min?",
+      a: "Relative maximum" },
+    { q: "Where do you check for absolute extrema on \\([a,b]\\)?",
+      a: "Endpoints and critical values" },
+    { q: "\\(f'(c)=\\frac{f(b)-f(a)}{b-a}\\) for some \\(c\\). Which theorem?",
+      a: "MVT (Mean Value Theorem)" },
+    { q: "What must be true to use the MVT?",
+      a: "Continuous and differentiable" },
+    { q: "\\(f\\) is continuous on \\([a,b]\\), so it has a max and a min. Which theorem?",
+      a: "EVT (Extreme Value Theorem)" },
+    { q: "Horizontal tangent: set the ___ of \\(\\frac{dy}{dx}\\) equal to 0.",
+      a: "Numerator (top)" },
+    { q: "Vertical tangent: set the ___ of \\(\\frac{dy}{dx}\\) equal to 0.",
+      a: "Denominator (bottom)" },
+    { q: "If \\(f'(c)=0\\), then \\(f\\) has a max or min at \\(c\\).",
+      a: "False", concept: true,
+      why: "\\(x^3\\) has neither at 0." },
+    { q: "If \\(f''(c)=0\\), then \\(f\\) has a point of inflection at \\(c\\).",
+      a: "False", concept: true,
+      why: "\\(x^4\\) does not have one at 0." },
+    { q: "If \\(f\\) is concave up, then \\(f\\) is increasing.",
+      a: "False", concept: true,
+      why: "\\(x^2\\) is decreasing for \\(x<0\\)." },
+    { q: "The absolute maximum on \\([a,b]\\) can be at an endpoint.",
+      a: "True", concept: true }
+  ] },
+  { n: 6, label: "Integrals", color: "#0e7490", bcOnly: false, cards: [
+    { q: "\\(f\\) is increasing. Is a left Riemann sum over or under?",
+      a: "Under" },
+    { q: "\\(f\\) is decreasing. Is a left Riemann sum over or under?",
+      a: "Over" },
+    { q: "\\(f\\) is increasing. Is a right Riemann sum over or under?",
+      a: "Over" },
+    { q: "\\(f\\) is decreasing. Is a right Riemann sum over or under?",
+      a: "Under" },
+    { q: "\\(f\\) is concave up. Is a trapezoidal sum over or under?",
+      a: "Over" },
+    { q: "\\(f\\) is concave down. Is a trapezoidal sum over or under?",
+      a: "Under" },
+    { q: "\\(\\int x^n\\,dx\\) (\\(n\\ne-1\\))",
+      a: "\\(\\frac{x^{n+1}}{n+1}+C\\)" },
+    { q: "\\(\\int\\sin x\\,dx\\)",
+      a: "\\(-\\cos x+C\\)" },
+    { q: "\\(\\int\\cos x\\,dx\\)",
+      a: "\\(\\sin x+C\\)" },
+    { q: "\\(\\int\\frac1x\\,dx\\)",
+      a: "\\(\\ln|x|+C\\)" },
+    { q: "\\(\\int e^x\\,dx\\)",
+      a: "\\(e^x+C\\)" },
+    { q: "\\(\\int\\sec^2x\\,dx\\)",
+      a: "\\(\\tan x+C\\)" },
+    { q: "\\(\\int\\frac{1}{1+x^2}\\,dx\\)",
+      a: "\\(\\arctan x+C\\)" },
+    { q: "\\(\\int\\frac{1}{\\sqrt{1-x^2}}\\,dx\\)",
+      a: "\\(\\arcsin x+C\\)" },
+    { q: "\\(\\int\\sin(4x)\\,dx\\)",
+      a: "\\(-\\frac14\\cos(4x)+C\\)" },
+    { q: "If \\(F'=f\\), then \\(\\int_a^b f(x)\\,dx=\\) ?",
+      a: "\\(F(b)-F(a)\\)" },
+    { q: "\\(\\frac{d}{dx}\\left[\\int_a^x f(t)\\,dt\\right]\\)",
+      a: "\\(f(x)\\)" },
+    { q: "\\(\\frac{d}{dx}\\left[\\int_a^{g(x)}f(t)\\,dt\\right]\\)",
+      a: "\\(f(g(x))\\cdot g'(x)\\)" },
+    { q: "\\(f(b)=f(a)+\\) ?",
+      a: "\\(\\int_a^b f'(x)\\,dx\\)" },
+    { q: "The integral of a rate of change gives the ___.",
+      a: "Net change" },
+    { q: "\\(\\int_a^a f(x)\\,dx\\)",
+      a: "\\(0\\)" },
+    { q: "Switching the bounds of an integral does what to the answer?",
+      a: "Changes its sign" },
+    { q: "\\(g(x)=\\int_a^x f(t)\\,dt\\) and \\(f>0\\). Is \\(g\\) increasing or decreasing?",
+      a: "Increasing" },
+    { q: "\\(\\int u\\,dv=\\) ?",
+      a: "\\(uv-\\int v\\,du\\)", bc: true },
+    { q: "What does LIATE stand for?",
+      a: "Log, Inverse trig, Algebraic, Trig, Exponential", bc: true },
+    { q: "\\(\\frac{1}{(x-1)(x+2)}\\): which integration technique?",
+      a: "Partial fractions", bc: true },
+    { q: "\\(\\int_a^\\infty f(x)\\,dx\\) as a limit",
+      a: "\\(\\dlim_{b\\to\\infty}\\int_a^b f(x)\\,dx\\)", bc: true },
+    { q: "\\(\\int_1^\\infty\\frac{1}{x^p}\\,dx\\) converges when ___.",
+      a: "\\(p>1\\)", bc: true },
+    { q: "\\(\\int fg\\,dx=\\int f\\,dx\\cdot\\int g\\,dx\\)",
+      a: "False", concept: true,
+      why: "Products do not split up." },
+    { q: "A definite integral can be negative.",
+      a: "True", concept: true },
+    { q: "Every definite integral needs \\(+C\\).",
+      a: "False", concept: true,
+      why: "Only indefinite integrals do." },
+    { q: "Changing \\(a\\) changes the derivative of \\(\\int_a^x f(t)\\,dt\\).",
+      a: "False", concept: true,
+      why: "It is \\(f(x)\\) either way." },
+    { q: "\\(\\int_1^\\infty\\frac1x\\,dx\\) converges.",
+      a: "False", concept: true,
+      why: "\\(p=1\\), so it diverges.", bc: true }
+  ] },
+  { n: 7, label: "Differential Equations", color: "#4d7c0f", bcOnly: false, cards: [
+    { q: "First step to solve \\(\\frac{dy}{dx}=xy\\)?",
+      a: "Separate the variables" },
+    { q: "When do you write \\(+C\\)?",
+      a: "As soon as you integrate" },
+    { q: "What do you use to find \\(C\\)?",
+      a: "The initial condition" },
+    { q: "\"The rate of change of \\(y\\) is proportional to \\(y\\)\" as an equation",
+      a: "\\(\\frac{dy}{dt}=ky\\)" },
+    { q: "Solution to \\(\\frac{dy}{dt}=ky\\)",
+      a: "\\(y=Ce^{kt}\\)" },
+    { q: "In \\(y=Ce^{kt}\\), \\(C\\) is the ___.",
+      a: "Initial value" },
+    { q: "\\(k<0\\) means exponential growth or decay?",
+      a: "Decay" },
+    { q: "\\(\\frac{dy}{dx}=0\\) at a point. What does the slope field segment look like?",
+      a: "Horizontal" },
+    { q: "Euler's Method: new \\(y\\) = old \\(y\\) + ?",
+      a: "(slope)(step size)", bc: true },
+    { q: "\\(\\frac{dP}{dt}=kP\\left(1-\\frac PL\\right)\\). What kind of growth?",
+      a: "Logistic", bc: true },
+    { q: "In a logistic model, \\(L\\) is the ___.",
+      a: "Carrying capacity", bc: true },
+    { q: "Logistic growth is fastest when \\(P=\\) ?",
+      a: "\\(\\frac L2\\)", bc: true },
+    { q: "You can add \\(+C\\) after you solve for \\(y\\).",
+      a: "False", concept: true,
+      why: "Add it when you integrate." },
+    { q: "\\(\\frac{dy}{dx}=x+y\\) is separable.",
+      a: "False", concept: true,
+      why: "You can't split a sum." },
+    { q: "For \\(\\frac{dy}{dx}=x^2\\), the slopes in each column are the same.",
+      a: "True", concept: true },
+    { q: "Euler's Method underestimates when the curve is concave up.",
+      a: "True", concept: true, bc: true },
+    { q: "A logistic population above the carrying capacity decreases.",
+      a: "True", concept: true, bc: true }
+  ] },
+  { n: 8, label: "Applications of Integration", color: "#9a3412", bcOnly: false, cards: [
+    { q: "Average value of \\(f\\) on \\([a,b]\\)",
+      a: "\\(\\frac{1}{b-a}\\int_a^b f(x)\\,dx\\)" },
+    { q: "Displacement on \\([a,b]\\)",
+      a: "\\(\\int_a^b v(t)\\,dt\\)" },
+    { q: "Total distance on \\([a,b]\\)",
+      a: "\\(\\int_a^b|v(t)|\\,dt\\)" },
+    { q: "\\(x(b)=x(a)+\\) ?",
+      a: "\\(\\int_a^b v(t)\\,dt\\)" },
+    { q: "Area with vertical rectangles: \\(\\int(\\,?\\,)\\,dx\\)",
+      a: "Top \\(-\\) bottom" },
+    { q: "Area with horizontal rectangles: \\(\\int(\\,?\\,)\\,dy\\)",
+      a: "Right \\(-\\) left" },
+    { q: "Volume with cross sections of area \\(A(x)\\)",
+      a: "\\(\\int_a^b A(x)\\,dx\\)" },
+    { q: "Disc method (horizontal axis)",
+      a: "\\(\\pi\\int_a^b R^2\\,dx\\)" },
+    { q: "Washer method (horizontal axis)",
+      a: "\\(\\pi\\int_a^b(R^2-r^2)\\,dx\\)" },
+    { q: "Area of a semicircle with diameter \\(s\\)",
+      a: "\\(\\frac{\\pi}{8}s^2\\)" },
+    { q: "Area of an equilateral triangle with side \\(s\\)",
+      a: "\\(\\frac{\\sqrt3}{4}s^2\\)" },
+    { q: "Final amount = starting amount + ?",
+      a: "\\(\\int_a^b(\\text{rate in}-\\text{rate out})\\,dt\\)" },
+    { q: "Arc length of \\(y=f(x)\\) on \\([a,b]\\)",
+      a: "\\(\\int_a^b\\sqrt{1+\\left(\\frac{dy}{dx}\\right)^2}\\,dx\\)", bc: true },
+    { q: "Average value is always \\(\\frac{f(a)+f(b)}{2}\\).",
+      a: "False", concept: true,
+      why: "Use \\(\\frac{1}{b-a}\\int_a^b f(x)\\,dx\\)." },
+    { q: "For washers, you can use \\((R-r)^2\\).",
+      a: "False", concept: true,
+      why: "Square first, then subtract." },
+    { q: "A particle can have 0 displacement and still travel a positive distance.",
+      a: "True", concept: true },
+    { q: "If a region touches the axis of rotation all the way across, use discs.",
+      a: "True", concept: true }
+  ] },
+  { n: 9, label: "Parametric & Polar", color: "#7e22ce", bcOnly: true, cards: [
+    { q: "Parametric \\(\\frac{dy}{dx}\\)",
+      a: "\\(\\frac{dy/dt}{dx/dt}\\)" },
+    { q: "Parametric \\(\\frac{d^2y}{dx^2}\\)",
+      a: "\\(\\frac{\\frac{d}{dt}\\left[\\frac{dy}{dx}\\right]}{dx/dt}\\)" },
+    { q: "Speed in the plane",
+      a: "\\(\\sqrt{\\left(\\frac{dx}{dt}\\right)^2+\\left(\\frac{dy}{dt}\\right)^2}\\)" },
+    { q: "Distance traveled is the integral of ___.",
+      a: "Speed" },
+    { q: "Horizontal tangent: which is 0, \\(\\frac{dx}{dt}\\) or \\(\\frac{dy}{dt}\\)?",
+      a: "\\(\\frac{dy}{dt}\\)" },
+    { q: "Vertical tangent: which is 0, \\(\\frac{dx}{dt}\\) or \\(\\frac{dy}{dt}\\)?",
+      a: "\\(\\frac{dx}{dt}\\)" },
+    { q: "Position is \\(\\langle x(t),y(t)\\rangle\\). Velocity?",
+      a: "\\(\\langle x'(t),y'(t)\\rangle\\)" },
+    { q: "Position is \\(\\langle x(t),y(t)\\rangle\\). Acceleration?",
+      a: "\\(\\langle x''(t),y''(t)\\rangle\\)" },
+    { q: "Polar: \\(x=\\) ?",
+      a: "\\(r\\cos\\theta\\)" },
+    { q: "Polar: \\(y=\\) ?",
+      a: "\\(r\\sin\\theta\\)" },
+    { q: "Polar: \\(r^2=\\) ?",
+      a: "\\(x^2+y^2\\)" },
+    { q: "Polar: \\(\\tan\\theta=\\) ?",
+      a: "\\(\\frac yx\\)" },
+    { q: "Slope of a polar curve",
+      a: "\\(\\frac{dy/d\\theta}{dx/d\\theta}\\)" },
+    { q: "Polar area",
+      a: "\\(\\frac12\\int_\\alpha^\\beta r^2\\,d\\theta\\)" },
+    { q: "Area between two polar curves",
+      a: "\\(\\frac12\\int_\\alpha^\\beta(R^2-r^2)\\,d\\theta\\)" },
+    { q: "\\(\\frac{d^2y}{dx^2}=\\frac{y''(t)}{x''(t)}\\)",
+      a: "False", concept: true,
+      why: "Differentiate \\(\\frac{dy}{dx}\\), then divide by \\(\\frac{dx}{dt}\\)." },
+    { q: "A particle is at rest whenever \\(\\frac{dy}{dt}=0\\).",
+      a: "False", concept: true,
+      why: "\\(\\frac{dx}{dt}\\) must be 0 too." },
+    { q: "Every point has only one pair of polar coordinates.",
+      a: "False", concept: true,
+      why: "\\((2,0)\\) and \\((2,2\\pi)\\) are the same point." },
+    { q: "Velocity is a vector and speed is a number.",
+      a: "True", concept: true }
+  ] },
+  { n: 10, label: "Series", color: "#854d0e", bcOnly: true, cards: [
+    { q: "If \\(\\dlim_{n\\to\\infty}a_n\\ne0\\), then \\(\\sum a_n\\) ___.",
+      a: "Diverges" },
+    { q: "A geometric series converges when ___.",
+      a: "\\(|r|<1\\)" },
+    { q: "Sum of a convergent geometric series",
+      a: "\\(\\frac{\\text{first term}}{1-r}\\)" },
+    { q: "\\(\\sum\\frac{1}{n^p}\\) converges when ___.",
+      a: "\\(p>1\\)" },
+    { q: "Integral Test: \\(f\\) must be positive, continuous, and ___.",
+      a: "Decreasing" },
+    { q: "Ratio Test: \\(L<1\\) means the series ___.",
+      a: "Converges" },
+    { q: "Ratio Test: \\(L>1\\) means the series ___.",
+      a: "Diverges" },
+    { q: "Ratio Test: \\(L=1\\) means ___.",
+      a: "Inconclusive" },
+    { q: "Alternating Series Test: the terms must decrease and approach ___.",
+      a: "\\(0\\)" },
+    { q: "Best test to try with factorials",
+      a: "Ratio Test" },
+    { q: "Best test to try with \\((-1)^n\\)",
+      a: "Alternating Series Test" },
+    { q: "\\(\\sum\\frac{1}{n^2+5}\\): which test?",
+      a: "Comparison Test" },
+    { q: "\\(\\sum|a_n|\\) converges. What kind of convergence?",
+      a: "Absolute" },
+    { q: "\\(\\sum a_n\\) converges but \\(\\sum|a_n|\\) diverges. What kind?",
+      a: "Conditional" },
+    { q: "Does \\(\\sum\\frac1n\\) converge or diverge?",
+      a: "Diverge" },
+    { q: "Does \\(\\sum\\frac{(-1)^{n+1}}{n}\\) converge or diverge?",
+      a: "Converge" },
+    { q: "General term of a Taylor series at \\(c\\)",
+      a: "\\(\\frac{f^{(n)}(c)}{n!}(x-c)^n\\)" },
+    { q: "A Taylor series centered at 0 is a ___ series.",
+      a: "Maclaurin" },
+    { q: "Which test finds the radius of convergence?",
+      a: "Ratio Test" },
+    { q: "After you find the radius, what do you check?",
+      a: "The endpoints" },
+    { q: "Alternating series error is at most the ___.",
+      a: "First term left out" },
+    { q: "Lagrange error bound",
+      a: "\\(\\frac{M}{(n+1)!}|x-c|^{n+1}\\)" },
+    { q: "\\(e^x=1+x+\\,?\\) (next two terms)",
+      a: "\\(\\frac{x^2}{2!}+\\frac{x^3}{3!}\\)" },
+    { q: "First three terms of \\(\\sin x\\)",
+      a: "\\(x-\\frac{x^3}{3!}+\\frac{x^5}{5!}\\)" },
+    { q: "First three terms of \\(\\cos x\\)",
+      a: "\\(1-\\frac{x^2}{2!}+\\frac{x^4}{4!}\\)" },
+    { q: "First four terms of \\(\\frac{1}{1-x}\\)",
+      a: "\\(1+x+x^2+x^3\\)" },
+    { q: "First three terms of \\(\\ln(1+x)\\)",
+      a: "\\(x-\\frac{x^2}{2}+\\frac{x^3}{3}\\)" },
+    { q: "First three terms of \\(\\arctan x\\)",
+      a: "\\(x-\\frac{x^3}{3}+\\frac{x^5}{5}\\)" },
+    { q: "How do you get the series for \\(\\sin(x^2)\\)?",
+      a: "Replace \\(x\\) with \\(x^2\\)" },
+    { q: "\\(\\frac{1}{1-x}=\\sum x^n\\) is true for which \\(x\\)?",
+      a: "\\(|x|<1\\)" },
+    { q: "If \\(a_n\\to0\\), then \\(\\sum a_n\\) converges.",
+      a: "False", concept: true,
+      why: "\\(\\sum\\frac1n\\) diverges." },
+    { q: "If a series converges absolutely, then it converges.",
+      a: "True", concept: true },
+    { q: "A power series does the same thing at both endpoints.",
+      a: "False", concept: true,
+      why: "Test each one." },
+    { q: "The Alternating Series Test can prove that a series diverges.",
+      a: "False", concept: true,
+      why: "Use the \\(n\\)th Term Test." },
+    { q: "A power series always converges at its center.",
+      a: "True", concept: true }
+  ] }
+];
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('ygk-' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('ygk-' + k, JSON.stringify(v)); } catch {} }
+};
+let course = 'AB', picked = [0], shown = [], open = new Set(), at = 0, lastFocus = null;
+let missed = new Set(store.get('missed', []));
+let known = new Set();
+
+// Full-size fractions, limits, and sums everywhere
+const big = s => s.replace(/<(?!br>)/g, '&lt;').replace(/(\\\((?:(?!\\\)).)*=\\\)) ___([.,]?)/g, '<span class="nb">$1 ___$2</span>').replaceAll('\\(', '\\(\\displaystyle ');
+UNITS.forEach(u => u.cards.forEach(c => { c.unit = u; c.id = u.n + '|' + c.q; c.q = big(c.q); c.a = big(c.a); if (c.why) c.why = big(c.why); }));
+
+const unitsFor = () => UNITS.filter(u => course === 'BC' || !u.bcOnly);
+const cardsIn = u => u.cards.filter(c => (course === 'BC' || !c.bc) && ($('kind').value === 'all' || !!c.concept === ($('kind').value === 'concept')));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const say = (t, bad) => { $('msg').textContent = t; $('msg').classList.toggle('bad', !!bad); };
+
+async function math(els) {
+  try { if (window.MathJax && MathJax.startup) { await MathJax.startup.promise; await MathJax.typesetPromise(els); } } catch (e) { console.warn(e); }
+}
+
+// Reads things like "0", "1,2,3", "0-4", or "1 2 5"
+function readUnits() {
+  const ok = unitsFor().map(u => u.n), out = new Set(), bad = [];
+  const parts = $('units').value.toLowerCase().replace(/units?/g, ' ').replace(/[–—]/g, '-').replace(/\s*-\s*/g, '-').split(/[\s,;]+/).filter(Boolean);
+  for (const p of parts) {
+    const m = p.match(/^(\d{1,2})(?:-(\d{1,2}))?$/);
+    if (!m) { bad.push(p); continue; }
+    const a = +m[1], b = m[2] === undefined ? a : +m[2];
+    for (let n = Math.min(a, b); n <= Math.max(a, b); n++) ok.includes(n) ? out.add(n) : bad.push(n);
+  }
+  picked = [...out].sort((x, y) => x - y);
+  drawChips();
+  if (bad.length) {
+    const bcUnit = course === 'AB' && bad.some(n => n === 9 || n === 10);
+    say(bcUnit ? 'Units 9 and 10 are BC only. Switch to BC to use them.' : `I can't find unit ${bad.join(', ')}. Use units 0 to ${ok.at(-1)}, like 0-4 or 1,2,3.`, true);
+  } else if (!picked.length) say('Pick at least one unit.', true);
+  else say('');
+  return !bad.length && picked.length > 0;
+}
+function writeUnits() {
+  const r = [];
+  for (const n of picked) { const l = r.at(-1); l && l[1] === n - 1 ? l[1] = n : r.push([n, n]); }
+  $('units').value = r.map(([a, b]) => a === b ? a : b === a + 1 ? `${a},${b}` : `${a}-${b}`).join(',');
+  drawChips();
+  say(picked.length ? '' : 'Pick at least one unit.', !picked.length);
+}
+function drawChips() {
+  $('chips').querySelectorAll('button').length === unitsFor().length || ($('chips').innerHTML = unitsFor().map(u =>
+    `<button class="chip" style="--c:${u.color}" data-n="${u.n}" title="${u.label.replace('&', '&amp;')}" aria-label="Unit ${u.n}, ${u.label.replace('&', '&amp;')}">${u.n}</button>`).join(''));
+  $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', picked.includes(+b.dataset.n)));
+}
+const pool = () => unitsFor().filter(u => picked.includes(u.n)).map(cardsIn).filter(p => p.length);
+
+// Spreads the questions evenly over the chosen units and never repeats a card in one quiz
+// With "Facts and true/false" chosen, a quiz has 3 facts and then 2 true/false.
+function draw(piles, n) {
+  const out = []; piles = shuffle(piles).map(shuffle);
+  while (out.length < n && piles.some(p => p.length)) for (const p of piles) if (p.length && out.length < n) out.push(p.pop());
+  return out.sort((a, b) => a.unit.n - b.unit.n);
+}
+function makeQuiz() {
+  const all = pool();
+  if ($('kind').value !== 'all') return draw(all, 5);
+  return [...draw(all.map(p => p.filter(c => !c.concept)), 3), ...draw(all.map(p => p.filter(c => c.concept)), 2)];
+}
+const qText = c => (c.concept ? 'True or false? ' : '') + c.q;
+
+const tag = c => `Unit ${c.unit.n}: ${c.unit.label.replace('&', '&amp;')}${c.bc || c.unit.bcOnly ? ' (BC only)' : ''}`;
+const answerHTML = (c, i) => open.has(i)
+  ? `<div>${c.a}</div>${c.why ? `<div class="why">${c.why}</div>` : ''}<div class="marks"><button class="yes" data-mark="yes" data-i="${i}" aria-pressed="${known.has(c.id)}">Got it</button><button class="no" data-mark="no" data-i="${i}" aria-pressed="${missed.has(c.id)}">Missed it</button></div>`
+  : `<div>Click the question to see the answer</div>`;
+
+function show(cards, title) {
+  shown = cards; open.clear(); known.clear(); at = 0;
+  $('title').textContent = title; $('showBtn').textContent = 'Show all answers'; $('showBtn').hidden = !cards.length;
+  $('cards').innerHTML = cards.map((c, i) => `<div class="row"><button class="card q" style="--c:${c.unit.color}" data-q="${i}" aria-expanded="false"><span class="tag">${i + 1}. ${tag(c)}</span><span>${qText(c)}</span></button><div class="card a closed" data-a="${i}" aria-live="polite">${answerHTML(c, i)}</div></div>`).join('');
+  math([$('cards')]);
+}
+function flip(i, on = !open.has(i)) {
+  on ? open.add(i) : open.delete(i);
+  const box = document.querySelector(`[data-a="${i}"]`);
+  box.innerHTML = answerHTML(shown[i], i); box.classList.toggle('closed', !on);
+  document.querySelector(`[data-q="${i}"]`).setAttribute('aria-expanded', on);
+  return box;
+}
+function mark(i, right) {
+  const id = shown[i].id;
+  right ? (known.add(id), missed.delete(id)) : (missed.add(id), known.delete(id));
+  store.set('missed', [...missed]); missButton();
+}
+function markButtons(root, i) {
+  root.querySelectorAll('[data-mark]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.mark === 'yes' ? known : missed).has(shown[i].id)));
+}
+const missedCards = () => unitsFor().flatMap(u => u.cards).filter(c => missed.has(c.id) && (course === 'BC' || !c.bc));
+function missButton() { const n = missedCards().length; $('missBtn').hidden = !n; $('missBtn').textContent = `Review missed cards (${n})`; }
+
+function start(cards, title) {
+  if (!cards.length) { say('There are no cards like that in these units.', true); return false; }
+  show(cards, title); return true;
+}
+const unitNames = () => 'Unit' + (picked.length > 1 ? 's ' : ' ') + $('units').value.replace(/,/g, ', ');
+
+// ---- one card at a time
+function openBoard() {
+  lastFocus = document.activeElement; $('boardView').hidden = false; document.body.style.overflow = 'hidden'; drawBoard();
+}
+function closeBoard() {
+  $('boardView').hidden = true; $('boardView').innerHTML = ''; document.body.style.overflow = ''; lastFocus?.focus();
+  const redo = shown.map((_, i) => flip(i, open.has(i))); math(redo);
+}
+function drawBoard(focus = 'bq') {
+  const c = shown[at];
+  $('boardView').innerHTML = `<div class="bar"><strong>Card ${at + 1} of ${shown.length}</strong><div class="line"><button id="bPrev" ${at ? '' : 'disabled'}>Back</button><button id="bNext" class="study" ${at < shown.length - 1 ? '' : 'disabled'}>Next</button><button id="bShuf">Shuffle</button><button id="bClose">Close</button></div></div>
+  <div class="stage"><button class="card q" id="bq" style="--c:${c.unit.color}"><span class="tag">${tag(c)}</span><span>${qText(c)}</span></button><div class="card a ${open.has(at) ? '' : 'closed'}" aria-live="polite">${answerHTML(c, at)}</div></div>`;
+  $('bq').onclick = () => { open.has(at) ? open.delete(at) : open.add(at); drawBoard(); };
+  $('bPrev').onclick = () => step(-1); $('bNext').onclick = () => step(1); $('bClose').onclick = closeBoard;
+  $('bShuf').onclick = () => { show(shuffle(shown), $('title').textContent); drawBoard(); };
+  const f = $(focus); (f && !f.disabled ? f : $('bq')).focus({ preventScroll: true });
+  math([$('boardView')]);
+}
+function step(d) { const n = at + d; if (n < 0 || n >= shown.length) return; at = n; drawBoard(d > 0 ? 'bNext' : 'bPrev'); }
+document.addEventListener('keydown', e => {
+  if ($('boardView').hidden) return;
+  if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+  else if (e.key === 'Escape') closeBoard();
+  else if (e.key === 'Tab') {
+    const b = [...$('boardView').querySelectorAll('button:not(:disabled)')];
+    if (e.shiftKey && document.activeElement === b[0]) { e.preventDefault(); b.at(-1).focus(); }
+    else if (!e.shiftKey && document.activeElement === b.at(-1)) { e.preventDefault(); b[0].focus(); }
+  }
+});
+
+// ---- printing
+// 20 keys fit on a page. After an odd number of quiz pages, a blank page keeps the key off the back of a quiz.
+function keyPages(quizzes, pageCount) {
+  let h = pageCount % 2 ? '<div class="sheet"></div>' : '';
+  for (let i = 0; i < quizzes.length; i += 20) h += `<div class="sheet keys">${quizzes.slice(i, i + 20).map((q, k) => `<section class="mini key"><h3><span>Key ${i + k + 1}</span></h3><ol>${q.map(c => `<li>${c.concept ? c.a[0] : c.a}</li>`).join('')}</ol></section>`).join('')}</div>`;
+  return h;
+}
+async function printQuizzes() {
+  if (!readUnits()) return;
+  if (!pool().length) { say('There are no cards like that in these units.', true); return; }
+  $('printBtn').disabled = true; say('Getting your quizzes ready...');
+  const pageCount = +$('pages').value;
+  const quizzes = Array.from({ length: pageCount * 4 }, () => makeQuiz());
+  const sheet = list => `<div class="sheet">${list.join('')}</div>`;
+  const pages = (make) => { let h = ''; for (let i = 0; i < quizzes.length; i += 4) h += sheet(quizzes.slice(i, i + 4).map((q, k) => make(q, i + k + 1))); return h; };
+  $('printArea').innerHTML =
+    pages((q, n) => `<section class="mini"><h3><span>You Gotta Know Quiz</span></h3><div class="name"><span>Name: ______________________</span><span>Score: ____ / ${q.length}</span></div><ol>${q.map(c => `<li class="${c.concept ? 'tf' : ''}">${c.concept ? '<span class="pick"><i>T</i><i>F</i></span>' : ''}<b>Unit ${c.unit.n}</b> ${c.q}${c.concept ? '' : '<div class="gap"></div>'}</li>`).join('')}</ol>${$('keyBox').checked ? `<small class="code">key ${n}</small>` : ''}</section>`) +
+    ($('keyBox').checked ? keyPages(quizzes, pageCount) : '');
+  await math([$('printArea')]);
+  // shrink any quiz that is too long for its box
+  $('printArea').querySelectorAll('.mini').forEach(m => {
+    let pt = m.classList.contains('key') ? 9 : 11;
+    const over = () => { const o = m.querySelector('ol'); return m.scrollHeight > m.clientHeight + 1 || o.scrollHeight > o.clientHeight + 1 || [...m.querySelectorAll('mjx-container')].some(x => x.getBoundingClientRect().right > m.getBoundingClientRect().right - 6); };
+    while (pt > 5.5 && over()) { pt -= .25; m.style.fontSize = pt + 'pt'; }
+  });
+  $('printBtn').disabled = false; say('');
+  document.body.classList.add('quizzes');
+  window.print();
+}
+window.addEventListener('afterprint', () => { document.body.classList.remove('quizzes'); $('printArea').innerHTML = ''; });
+
+// ---- buttons
+function setCourse(c) {
+  course = c; $('abBtn').setAttribute('aria-pressed', c === 'AB'); $('bcBtn').setAttribute('aria-pressed', c === 'BC');
+  picked = picked.filter(n => c === 'BC' || n <= 8); if (!picked.length) picked = [0];
+  $('chips').innerHTML = ''; writeUnits(); missButton();
+}
+$('abBtn').onclick = () => { setCourse('AB'); start(makeQuiz(), 'Quiz: ' + unitNames()); };
+$('bcBtn').onclick = () => { setCourse('BC'); start(makeQuiz(), 'Quiz: ' + unitNames()); };
+$('chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = +b.dataset.n; picked = picked.includes(n) ? picked.filter(x => x !== n) : [...picked, n].sort((x, y) => x - y); writeUnits(); };
+$('allBtn').onclick = () => { picked = unitsFor().map(u => u.n); writeUnits(); };
+$('units').onchange = readUnits;
+$('units').onkeydown = e => { if (e.key === 'Enter') $('quizBtn').click(); };
+$('quizBtn').onclick = () => readUnits() && start(makeQuiz(), 'Quiz: ' + unitNames());
+$('studyBtn').onclick = () => readUnits() && start(pool().flat(), 'Study: ' + unitNames());
+$('boardBtn').onclick = () => readUnits() && start(shuffle(pool().flat()), 'Study: ' + unitNames()) && openBoard();
+$('missBtn').onclick = () => start(missedCards(), 'Cards you missed');
+$('printBtn').onclick = printQuizzes;
+$('showBtn').onclick = () => { const on = open.size < shown.length; math(shown.map((_, i) => flip(i, on))); $('showBtn').textContent = on ? 'Hide all answers' : 'Show all answers'; };
+$('cards').onclick = e => {
+  const m = e.target.closest('[data-mark]'), q = e.target.closest('[data-q]');
+  if (m) { const i = +m.dataset.i; mark(i, m.dataset.mark === 'yes'); markButtons(m.parentElement, i); }
+  else if (q) { math([flip(+q.dataset.q)]); $('showBtn').textContent = open.size < shown.length ? 'Show all answers' : 'Hide all answers'; }
+};
+$('boardView').addEventListener('click', e => { const m = e.target.closest('[data-mark]'); if (m) { mark(at, m.dataset.mark === 'yes'); at < shown.length - 1 ? step(1) : markButtons(m.parentElement, at); } });
+
+drawChips(); missButton();
+window.addEventListener('load', () => start(makeQuiz(), 'Quiz: Unit 0'));
+</script>
+</body>
+</html>
